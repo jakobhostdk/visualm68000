@@ -19,42 +19,28 @@
   }
   *{box-sizing:border-box}
   html,body{height:100%}
-  body{
-    margin:0;
+  body{margin:0;
     background:radial-gradient(1200px 800px at 20% -10%, #0e2419 0%, var(--bg) 60%) fixed, var(--bg);
-    color:var(--ink);
-    font-family:'Share Tech Mono', ui-monospace, monospace;
-    font-size:13px; letter-spacing:.02em; overflow:hidden; user-select:none;
-  }
-  body::before{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:60;
-    background:
-      repeating-linear-gradient(0deg, transparent 0 2px, var(--scan) 2px 3px),
+    color:var(--ink); font-family:'Share Tech Mono', ui-monospace, monospace;
+    font-size:13px; letter-spacing:.02em; overflow:hidden; user-select:none}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:60;
+    background:repeating-linear-gradient(0deg, transparent 0 2px, var(--scan) 2px 3px),
       radial-gradient(1200px 800px at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);
-    mix-blend-mode:screen;
-  }
-  body::after{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:61;
+    mix-blend-mode:screen}
+  body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:61;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.95  0 0 0 0 0.55  0 0 0 .08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    opacity:.4; mix-blend-mode:screen;
-  }
+    opacity:.4; mix-blend-mode:screen}
 
   .app{display:grid; grid-template-rows:46px 1fr 28px; height:100%}
-  header.top{
-    display:flex; align-items:center; gap:24px; padding:0 18px;
+  header.top{display:flex; align-items:center; gap:24px; padding:0 18px;
     border-bottom:1px solid var(--rule);
     background:linear-gradient(180deg, #0b1a13 0%, #091510 100%);
-    position:relative; z-index:2;
-  }
-  header.top::after{
-    content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
-    background:linear-gradient(90deg, transparent, var(--phos) 50%, transparent); opacity:.6;
-  }
-  .brand{
-    font-family:'Major Mono Display', monospace;
+    position:relative; z-index:2}
+  header.top::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+    background:linear-gradient(90deg, transparent, var(--phos) 50%, transparent); opacity:.6}
+  .brand{font-family:'Major Mono Display', monospace;
     color:var(--phos); text-shadow:0 0 12px rgba(77,242,138,.55);
-    font-size:18px; letter-spacing:.18em;
-  }
+    font-size:18px; letter-spacing:.18em}
   .brand .dot{color:var(--amber); text-shadow:0 0 10px rgba(255,176,0,.6)}
   .meter{display:flex; align-items:baseline; gap:8px; color:var(--ink-dim);
     font-size:11px; text-transform:uppercase; letter-spacing:.2em}
@@ -65,89 +51,102 @@
   .status-dot{width:8px; height:8px; border-radius:50%;
     background:var(--phos); box-shadow:0 0 10px var(--phos);
     animation:breathe 1.6s ease-in-out infinite}
+  .status-dot.idle{background:var(--amber); box-shadow:0 0 10px var(--amber); animation:none}
+  .status-dot.halt{background:var(--red); box-shadow:0 0 10px var(--red); animation:none}
   @keyframes breathe{50%{opacity:.4}}
   .spacer{flex:1}
   .legend{font-size:10px; letter-spacing:.3em; color:var(--ink-dim); text-transform:uppercase}
 
-  main{display:grid; grid-template-columns:360px 1fr 360px; gap:1px;
+  main{display:grid; grid-template-columns:400px 1fr 360px; gap:1px;
     background:var(--rule); min-height:0}
   main > section{background:var(--panel); display:flex; flex-direction:column; min-height:0; position:relative}
-  .panel-head{
-    display:flex; align-items:center; gap:10px; padding:10px 14px;
+  .panel-head{display:flex; align-items:center; gap:10px; padding:10px 14px;
     border-bottom:1px solid var(--rule);
     background:linear-gradient(180deg, #0d1a13 0%, #0a1510 100%);
     text-transform:uppercase; letter-spacing:.3em;
-    font-size:10px; color:var(--phos);
-  }
-  .panel-head .tag{
-    font-family:'VT323', monospace;
+    font-size:10px; color:var(--phos)}
+  .panel-head .tag{font-family:'VT323', monospace;
     background:var(--phos); color:#001609;
-    padding:1px 6px; letter-spacing:.1em; font-size:13px; text-shadow:none;
-  }
+    padding:1px 6px; letter-spacing:.1em; font-size:13px; text-shadow:none}
   .panel-head .ghost{color:var(--ink-dim); letter-spacing:.2em}
 
-  /* LEFT · Documentation */
-  .left{overflow:auto}
-  .doc{padding:16px 18px; line-height:1.55}
-  .doc h3{font-family:'Major Mono Display', monospace; color:var(--phos);
-    font-size:12px; letter-spacing:.3em; margin:18px 0 10px;
-    text-shadow:0 0 8px rgba(77,242,138,.4)}
-  .doc h3:first-child{margin-top:0}
-  .doc p{color:var(--ink-dim); margin:6px 0}
-  .doc .k{color:var(--amber); font-family:'VT323'; font-size:16px; letter-spacing:.05em}
-  .doc .m{color:var(--phos); font-family:'VT323'; font-size:16px}
-  .doc .kv{display:grid; grid-template-columns:100px 1fr; gap:6px 10px; margin:4px 0}
-  .doc .kv > span:nth-child(odd){color:var(--phos-dim); font-size:10px;
-    letter-spacing:.3em; text-transform:uppercase; align-self:center}
-  .doc .kv > span:nth-child(even){color:var(--ink); font-family:'VT323'; font-size:16px}
-  .doc .note{
-    margin-top:14px; padding:10px 12px;
-    border:1px solid var(--amber-dim); background:#1b1206;
-    font-size:11px; color:#ffd56b; letter-spacing:.05em;
-  }
-  .doc .note b{color:var(--amber); letter-spacing:.2em}
+  /* LEFT · source */
+  .code-wrap{flex:1; display:flex; flex-direction:column; min-height:0}
+  .sample-bar{display:flex; gap:6px; padding:8px 10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); background:var(--panel-2)}
+  .sample-bar button{font:inherit; font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+    background:transparent; border:1px solid var(--rule); color:var(--ink-dim);
+    padding:4px 8px; cursor:pointer; transition:.15s}
+  .sample-bar button:hover{color:var(--phos); border-color:var(--phos)}
+  .editor{flex:1; min-height:0; display:grid; grid-template-columns:44px 1fr;
+    font-family:'Share Tech Mono', monospace; font-size:13.5px; overflow:auto;
+    background:linear-gradient(90deg, #0a1812 0 44px, transparent 44px)}
+  .gutter{color:var(--phos-dim); text-align:right; padding:10px 8px 10px 0;
+    user-select:none; border-right:1px solid var(--rule)}
+  .gutter div{height:1.55em; line-height:1.55; font-family:'VT323', monospace; font-size:16px}
+  .gutter div.active{color:#001609; background:var(--amber); text-shadow:none;
+    box-shadow:inset 4px 0 0 var(--amber)}
+  .code{padding:10px 12px; white-space:pre; color:var(--ink); outline:none;
+    tab-size:4; position:relative; min-height:100%}
+  .code .ln{display:block; height:1.55em; line-height:1.55; padding-left:4px;
+    border-left:3px solid transparent}
+  .code .ln.active{background:linear-gradient(90deg, rgba(255,176,0,.18), transparent 70%);
+    border-left-color:var(--amber);
+    color:var(--phos-hot); text-shadow:0 0 8px rgba(77,242,138,.4)}
+  .tok-mn{color:var(--amber)} .tok-reg{color:var(--phos); font-weight:bold}
+  .tok-num{color:var(--cyan)} .tok-str{color:#ffd180}
+  .tok-lbl{color:#ff93c8} .tok-dir{color:#ffd180; text-transform:uppercase}
+  .tok-com{color:var(--ink-dim); font-style:italic}
+  .controls{display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--rule); border-top:1px solid var(--rule)}
+  .controls button{font:inherit; font-size:10px; letter-spacing:.3em; text-transform:uppercase;
+    background:var(--panel-2); color:var(--ink); border:0; padding:12px 6px;
+    cursor:pointer; position:relative; transition:.15s}
+  .controls button:hover{color:var(--phos); background:#15271b}
+  .controls button[data-k="asm"]{color:var(--amber)}
+  .controls button[data-k="asm"]:hover{background:#231806; color:#ffd56b}
+  .controls button[data-k="run"]{color:var(--phos)}
+  .controls button[data-k="stop"]{color:var(--red)}
+  .speed{display:flex; align-items:center; gap:10px; padding:10px 14px;
+    background:var(--panel-2); border-top:1px solid var(--rule);
+    font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim)}
+  .speed input[type=range]{flex:1; -webkit-appearance:none; appearance:none; background:transparent}
+  .speed input[type=range]::-webkit-slider-runnable-track{height:2px; background:var(--rule)}
+  .speed input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none;
+    width:12px; height:12px; margin-top:-5px;
+    background:var(--amber); border-radius:50%; box-shadow:0 0 10px var(--amber)}
+  .speed .sv{color:var(--amber); font-family:'VT323'; font-size:16px}
 
   /* CENTER · chip */
-  .stage{
-    position:relative; flex:1; overflow:hidden;
-    background:
-      radial-gradient(ellipse 80% 60% at 50% 48%, #0f2318 0%, #07100b 70%),
-      var(--panel);
-  }
-  .stage .grid-bg{
-    position:absolute; inset:0;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
+  .stage{position:relative; flex:1; overflow:hidden;
+    background:radial-gradient(ellipse 80% 60% at 50% 48%, #0f2318 0%, #07100b 70%), var(--panel)}
+  .stage .grid-bg{position:absolute; inset:0;
+    background-image:linear-gradient(var(--grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size:28px 28px;
     mask-image:radial-gradient(ellipse 70% 60% at 50% 50%, black 40%, transparent 85%);
     -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%, black 40%, transparent 85%);
-    opacity:.8;
-  }
+    opacity:.8}
   .stage svg.chip{position:absolute; inset:0; width:100%; height:100%}
-  .stage .readout{
-    position:absolute; left:50%; transform:translateX(-50%); bottom:16px;
+  .stage .readout{position:absolute; left:50%; transform:translateX(-50%); bottom:16px;
     display:flex; gap:22px; padding:10px 18px;
-    border:1px solid var(--rule); background:rgba(7,16,11,.75);
-    backdrop-filter:blur(2px);
-    font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim);
-  }
+    border:1px solid var(--rule); background:rgba(7,16,11,.75); backdrop-filter:blur(2px);
+    font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim)}
   .stage .readout b{display:block; font-family:'VT323'; font-size:22px;
-    color:var(--phos); letter-spacing:.05em;
-    text-shadow:0 0 10px rgba(77,242,138,.6); min-width:7ch; text-align:left}
+    color:var(--phos); letter-spacing:.05em; text-shadow:0 0 10px rgba(77,242,138,.6);
+    min-width:9ch; text-align:left}
   .stage .readout .addr b{color:var(--amber); text-shadow:0 0 10px rgba(255,176,0,.5)}
   .stage .corner{position:absolute; font-size:9px; letter-spacing:.3em;
     text-transform:uppercase; color:var(--phos-dim); padding:6px 10px}
-  .stage .tl{top:8px; left:8px}
-  .stage .tr{top:8px; right:8px}
-  .stage .bl{bottom:8px; left:8px}
+  .stage .tl{top:8px; left:8px} .stage .tr{top:8px; right:8px} .stage .bl{bottom:8px; left:8px}
 
   .chip .body-ring{fill:#0a1912; stroke:var(--phos-dim); stroke-width:1.2}
   .chip .body{fill:#0d1e16; stroke:var(--phos); stroke-width:1.4;
     filter:drop-shadow(0 0 14px rgba(77,242,138,.15))}
   .chip .notch{fill:#061009; stroke:var(--phos-dim)}
-  .chip .pin{fill:#1a2d22; stroke:var(--phos-dim); stroke-width:1}
-  .chip .pin-label{fill:var(--ink-dim); font-family:'Share Tech Mono'; font-size:7px}
+  .chip .pin{fill:#1a2d22; stroke:var(--phos-dim); stroke-width:1; transition:.1s}
+  .chip .pin.active{fill:var(--phos); stroke:var(--phos); filter:drop-shadow(0 0 4px var(--phos))}
+  .chip .pin.addr{fill:var(--amber); stroke:var(--amber); filter:drop-shadow(0 0 4px var(--amber))}
   .chip .mn{fill:var(--amber); font-family:'VT323'; font-size:52px; text-anchor:middle;
     filter:drop-shadow(0 0 12px rgba(255,176,0,.6)); letter-spacing:.05em}
   .chip .ophex{fill:var(--phos); font-family:'VT323'; font-size:22px; text-anchor:middle;
@@ -167,42 +166,38 @@
 
   /* RIGHT · registers */
   .right{overflow:auto}
-  .regs{padding:14px; display:grid; grid-template-columns:1fr 1fr; gap:8px}
-  .reg{position:relative; background:#081510; border:1px solid var(--rule); padding:6px 8px 8px}
+  .regs{padding:12px; display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .reg{position:relative; background:#081510; border:1px solid var(--rule); padding:5px 7px 6px}
   .reg .lbl{font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim)}
-  .reg .lbl.d{color:var(--amber)}
-  .reg .lbl.a{color:var(--phos)}
-  .reg .val{font-family:'VT323', monospace; font-size:22px;
+  .reg .lbl.d{color:var(--amber)} .reg .lbl.a{color:var(--phos)}
+  .reg .val{font-family:'VT323', monospace; font-size:18px;
     color:var(--phos); text-shadow:0 0 10px rgba(77,242,138,.55);
     letter-spacing:.05em; line-height:1; margin-top:2px}
   .reg .val.d{color:var(--amber); text-shadow:0 0 8px rgba(255,176,0,.5)}
-  .reg.flash::after{
-    content:""; position:absolute; inset:-1px; border:1px solid var(--phos-hot);
+  .reg .val.sp{color:var(--cyan); text-shadow:0 0 10px rgba(106,210,255,.45)}
+  .reg.flash::after{content:""; position:absolute; inset:-1px; border:1px solid var(--phos-hot);
     box-shadow:0 0 18px rgba(77,242,138,.75), inset 0 0 18px rgba(77,242,138,.35);
-    animation:flashout .9s ease-out forwards; pointer-events:none;
-  }
+    animation:flashout .9s ease-out forwards; pointer-events:none}
   @keyframes flashout{from{opacity:1} to{opacity:0}}
 
-  .pcbox{margin:0 14px 10px; border:1px solid var(--rule);
+  .pcbox{margin:0 12px 10px; border:1px solid var(--rule);
     background:#081510; padding:10px 12px;
     display:grid; grid-template-columns:1fr 1fr; gap:10px}
   .pcbox .cell{display:flex; flex-direction:column}
   .pcbox .l{font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim)}
-  .pcbox .v{font-family:'VT323'; font-size:26px; color:var(--amber);
+  .pcbox .v{font-family:'VT323'; font-size:22px; color:var(--amber);
     text-shadow:0 0 10px rgba(255,176,0,.5); letter-spacing:.05em}
   .pcbox .v.phos{color:var(--phos); text-shadow:0 0 10px rgba(77,242,138,.5)}
 
-  .flags{margin:0 14px; border:1px solid var(--rule); background:#081510; padding:10px 12px}
+  .flags{margin:0 12px; border:1px solid var(--rule); background:#081510; padding:10px 12px}
   .flags .hdr{font-size:9px; letter-spacing:.3em; text-transform:uppercase;
     color:var(--ink-dim); margin-bottom:6px}
-  .flag-row{display:flex; justify-content:space-between; gap:4px; flex-wrap:nowrap}
-  .flag{
-    flex:1; text-align:center; padding:6px 0 7px;
+  .flag-row{display:flex; justify-content:space-between; gap:3px}
+  .flag{flex:1; text-align:center; padding:6px 0 7px;
     border:1px solid var(--rule); background:#061009;
-    font-family:'VT323'; font-size:20px;
-    color:var(--phos-dim); position:relative; transition:.15s;
-  }
-  .flag .n{display:block; font-size:7px; letter-spacing:.25em;
+    font-family:'VT323'; font-size:18px;
+    color:var(--phos-dim); transition:.15s}
+  .flag .n{display:block; font-size:7px; letter-spacing:.2em;
     font-family:'Share Tech Mono'; color:var(--ink-dim); margin-top:-2px}
   .flag.on{color:#001609; background:var(--phos); text-shadow:none;
     box-shadow:0 0 10px rgba(77,242,138,.6)}
@@ -211,24 +206,28 @@
   .flag.sys.on{background:var(--amber); color:#1a0c00; box-shadow:0 0 10px rgba(255,176,0,.5)}
   .flag.sys.on .n{color:#1a0c00}
 
-  .mem{margin:14px; border:1px solid var(--rule); background:#061009}
+  .mem{margin:12px; border:1px solid var(--rule); background:#061009}
   .mem .hdr{display:flex; justify-content:space-between;
     font-size:9px; letter-spacing:.3em; text-transform:uppercase;
     color:var(--ink-dim); padding:6px 10px;
     border-bottom:1px solid var(--rule); background:var(--panel-2)}
   .mem .hdr b{color:var(--phos); letter-spacing:.1em}
   .mem .rows{font-family:'VT323'; font-size:15px; line-height:1.35; padding:6px 0 10px}
-  .mem .row{display:grid; grid-template-columns:80px repeat(8, 1fr); padding:0 10px; align-items:center}
+  .mem .row{display:grid; grid-template-columns:90px repeat(8, 1fr) 80px;
+    padding:0 10px; align-items:center}
   .mem .row .adr{color:var(--amber); letter-spacing:.05em}
   .mem .row .b{color:var(--ink); text-align:center}
   .mem .row .b.pc{color:#001609; background:var(--amber); text-shadow:none}
+  .mem .row .b.sp{color:var(--cyan)}
+  .mem .row .ascii{color:var(--ink-dim); text-align:right; font-size:13px; letter-spacing:.05em}
 
-  footer{
-    display:flex; align-items:center; gap:18px; padding:0 18px;
+  footer{display:flex; align-items:center; gap:18px; padding:0 18px;
     border-top:1px solid var(--rule); background:#060e09;
-    font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim);
-  }
+    font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--ink-dim)}
   footer b{color:var(--phos); font-family:'VT323'; font-size:14px; letter-spacing:.05em}
+  footer .err{color:var(--red)}
+  footer .out{color:var(--phos-hot); font-family:'VT323'; font-size:16px;
+    white-space:pre; letter-spacing:.05em}
 
   ::-webkit-scrollbar{width:8px; height:8px}
   ::-webkit-scrollbar-track{background:#06100a}
@@ -238,63 +237,49 @@
 </head>
 <body>
 <div class="app">
-
   <header class="top">
     <div class="brand">VISUAL<span class="dot"> · </span>M68000</div>
-    <div class="meter"><span class="status-dot"></span><span id="statusText">PREVIEW</span></div>
+    <div class="meter"><span class="status-dot idle" id="statusDot"></span><span id="statusText">IDLE</span></div>
     <div class="meter">PC <b id="pcLabel">00001000</b></div>
-    <div class="meter">OP <b id="opLabel">MOVE.L</b></div>
+    <div class="meter">OP <b id="opLabel">--</b></div>
     <div class="meter phos">cycles <b id="cycLabel">0</b></div>
     <div class="spacer"></div>
     <div class="legend">◉ Motorola MC68000 · 1979 · HMOS · DIP‑64</div>
   </header>
 
   <main>
-    <!-- LEFT : DOC -->
     <section class="left">
       <div class="panel-head">
         <span class="tag">01</span>
-        <span>REFERENCE · MC68000</span>
-        <span class="ghost" style="margin-left:auto">ARCH</span>
+        <span>SOURCE · M68K ASM</span>
+        <span class="ghost" style="margin-left:auto" id="asmStatus">READY</span>
       </div>
-      <div class="doc">
-        <h3>ARCHITECTURE</h3>
-        <div class="kv">
-          <span>bus</span><span>16‑bit data · 24‑bit address</span>
-          <span>regs</span><span>8× data (<span class="k">D0–D7</span>) + 7× addr (<span class="m">A0–A6</span>) + SP</span>
-          <span>sp</span><span><span class="m">A7</span> · USP / SSP banked</span>
-          <span>pc</span><span>32‑bit <span class="k">PC</span></span>
-          <span>sr</span><span>16‑bit · [T · S · I0‑I2 · X N Z V C]</span>
-          <span>mode</span><span>big‑endian · supervisor / user</span>
+      <div class="sample-bar">
+        <button data-sample="hello">HELLO WORLD</button>
+        <button data-sample="sum">SUM 1..10</button>
+        <button data-sample="fib">FIBONACCI</button>
+        <button data-sample="mul">MUL BY ADD</button>
+        <button data-sample="count">COUNTDOWN</button>
+      </div>
+      <div class="code-wrap">
+        <div class="editor" id="editor">
+          <div class="gutter" id="gutter"></div>
+          <div class="code" id="code" contenteditable="plaintext-only" spellcheck="false"></div>
         </div>
-
-        <h3>INSTRUCTIONS</h3>
-        <p><span class="k">MOVE.B/W/L</span>, <span class="k">ADD/SUB</span>,
-           <span class="k">AND/OR/EOR</span>, <span class="k">LSL/LSR/ASL/ASR</span>,
-           <span class="k">CMP</span>, <span class="k">Bcc</span>,
-           <span class="k">BSR/JSR/RTS</span>, <span class="k">TRAP</span>.</p>
-
-        <h3>ADDRESSING</h3>
-        <p><span class="m">Dn</span>, <span class="m">An</span>, <span class="m">(An)</span>,
-           <span class="m">(An)+</span>, <span class="m">-(An)</span>,
-           <span class="m">d16(An)</span>, <span class="m">#&lt;data&gt;</span>,
-           <span class="m">(xxx).W/L</span>.</p>
-
-        <h3>STATUS WORD</h3>
-        <p>User byte: <span class="m">X N Z V C</span> (condition codes).<br>
-           System byte: <span class="k">T</span> trace, <span class="k">S</span> supervisor,
-           <span class="k">I₀‑I₂</span> interrupt mask.</p>
-
-        <div class="note">
-          <b>SCAFFOLD</b><br>
-          This is a visual preview — the register and bus activity below is a
-          synthetic animation. A disassembler, emulator and stepper are the
-          next things to grow here (see README).
-        </div>
+      </div>
+      <div class="controls">
+        <button data-k="asm" id="btnAsm">Assemble</button>
+        <button data-k="step" id="btnStep">Step</button>
+        <button data-k="run" id="btnRun">Run</button>
+        <button data-k="stop" id="btnReset">Reset</button>
+      </div>
+      <div class="speed">
+        <span>Clock</span>
+        <input type="range" id="speed" min="0" max="100" value="55">
+        <span class="sv" id="speedV">8 Hz</span>
       </div>
     </section>
 
-    <!-- CENTER : CHIP -->
     <section class="center">
       <div class="panel-head">
         <span class="tag">02</span>
@@ -320,21 +305,17 @@
       </div>
     </section>
 
-    <!-- RIGHT : REGS -->
     <section class="right">
       <div class="panel-head">
         <span class="tag">03</span>
         <span>REGISTERS · CCR · MEMORY</span>
         <span class="ghost" style="margin-left:auto">LIVE</span>
       </div>
-
       <div class="regs" id="regs"></div>
-
       <div class="pcbox">
         <div class="cell"><span class="l">PC</span><span class="v" id="rPC">00001000</span></div>
         <div class="cell"><span class="l">SR</span><span class="v phos" id="rSR">2000</span></div>
       </div>
-
       <div class="flags">
         <div class="hdr">STATUS REGISTER · SR</div>
         <div class="flag-row" id="flagRow">
@@ -348,255 +329,1490 @@
           <div class="flag" data-f="C">C<span class="n">CARRY</span></div>
         </div>
       </div>
-
       <div class="mem">
-        <div class="hdr"><span>MEMORY · 16 MB</span><b id="memBase">@ 00001000</b></div>
+        <div class="hdr"><span>MEMORY · 64 K</span><b id="memBase">@ 00001000</b></div>
         <div class="rows" id="memRows"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>SYSTEM</span><b id="footSys">— preview —</b>
+    <span>SYSTEM</span><b id="footSys">— ready —</b>
     <span class="spacer" style="flex:1"></span>
-    <span>OUTPUT</span><b id="footOut">—</b>
+    <span class="err" id="footErr"></span>
+    <span>OUTPUT</span><b class="out" id="footOut">—</b>
   </footer>
 </div>
 
 <script>
 /* ============================================================
-   VISUAL M68000 — phosphor-lab scaffold.
-   Draws the MC68000 chip, animates buses + registers on a
-   synthetic schedule. No real emulation yet — the shape is
-   here so the emulator can grow into it.
+   VISUAL M68000 — subset Motorola MC68000 emulator.
+   Big-endian 64 KB memory, program at $1000, SP top of memory.
+   Subset: MOVE/MOVEA/MOVEQ, ADD/ADDI/ADDA/ADDQ, SUB/SUBI/SUBA/
+   SUBQ, CMP/CMPI, AND/OR/EOR, NEG/NOT/CLR/TST, LEA, Bcc/BRA/
+   BSR/JSR/JMP/RTS, TRAP, NOP. All common EA modes except
+   indexed (d8,An,Xn).
    ============================================================ */
 
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const hex = (n, w) => (n>>>0).toString(16).toUpperCase().padStart(w,'0');
+const sex = (v, bits) => (v & (1 << (bits-1))) ? v - (1 << bits) : v;
 
-/* ─── registers ─── */
-const DREGS = ['D0','D1','D2','D3','D4','D5','D6','D7'];
-const AREGS = ['A0','A1','A2','A3','A4','A5','A6','A7'];
-const state = {
-  d: Object.fromEntries(DREGS.map(r=>[r, 0])),
-  a: Object.fromEntries(AREGS.map(r=>[r, 0])),
-  pc: 0x00001000,
-  sr: 0x2000, // S=1
+/* ─── samples ─── */
+const SAMPLES = {
+hello:`* Hello, world — TRAP #2 prints null-term string at A1
+        ORG     $1000
+
+        LEA     msg, A1
+        TRAP    #2
+        CLR.L   D0
+        TRAP    #0
+
+msg     DC.B    'HELLO, WORLD!', 13, 10, 0
+`,
+sum:`* sum 1..10  →  D0
+        ORG     $1000
+
+        MOVEQ   #0, D0
+        MOVEQ   #10, D1
+loop:
+        ADD.L   D1, D0
+        SUBQ.L  #1, D1
+        BNE     loop
+
+        TRAP    #0
+`,
+fib:`* first 10 fibonacci numbers  →  D0
+        ORG     $1000
+
+        MOVEQ   #10, D2
+        MOVEQ   #0, D0
+        MOVEQ   #1, D1
+loop:
+        MOVE.L  D0, D3
+        ADD.L   D1, D0
+        MOVE.L  D3, D1
+        SUBQ.L  #1, D2
+        BNE     loop
+
+        TRAP    #0
+`,
+mul:`* 7 * 6 via repeated addition  →  D0
+        ORG     $1000
+
+        MOVEQ   #0, D0
+        MOVEQ   #7, D1
+        MOVEQ   #6, D2
+loop:
+        ADD.L   D1, D0
+        SUBQ.L  #1, D2
+        BNE     loop
+
+        TRAP    #0
+`,
+count:`* countdown — TRAP #1 prints char in D0
+        ORG     $1000
+
+        MOVEQ   #9, D1
+loop:
+        MOVE.B  D1, D0
+        ADDI.B  #'0', D0
+        TRAP    #1
+        MOVE.B  #' ', D0
+        TRAP    #1
+        SUBQ.L  #1, D1
+        BGE     loop
+
+        MOVE.B  #10, D0
+        TRAP    #1
+        TRAP    #0
+`};
+
+/* ─── CPU state ─── */
+const cpu = {
+  d: new Int32Array(8),
+  a: new Uint32Array(8),
+  pc: 0,
+  sr: 0x2000, // S=1 (supervisor)
+  mem: new Uint8Array(0x10000),
+  halted: false,
   cycles: 0,
 };
-state.a.A7 = 0x00FFFFFC;
 
-function hex(n, w=8){ return n.toString(16).toUpperCase().padStart(w,'0'); }
+const FLAG_BIT = { C:0, V:1, Z:2, N:3, X:4, S:13, T:15 };
+function fget(f){ return (cpu.sr >>> FLAG_BIT[f]) & 1; }
+function fset(f, on){
+  if (on) cpu.sr |= (1 << FLAG_BIT[f]);
+  else    cpu.sr &= ~(1 << FLAG_BIT[f]);
+  cpu.sr &= 0xFFFF;
+}
 
-const regsEl = $('#regs');
-function buildRegs(){
-  regsEl.innerHTML = '';
-  for (let i=0;i<8;i++){
-    regsEl.insertAdjacentHTML('beforeend',
-      `<div class="reg" data-r="${DREGS[i]}">
-         <div class="lbl d">${DREGS[i]}</div>
-         <div class="val d" id="v${DREGS[i]}">${hex(state.d[DREGS[i]])}</div>
-       </div>`);
-    regsEl.insertAdjacentHTML('beforeend',
-      `<div class="reg" data-r="${AREGS[i]}">
-         <div class="lbl a">${AREGS[i]}${AREGS[i]==='A7'?' · SP':''}</div>
-         <div class="val" id="v${AREGS[i]}">${hex(state.a[AREGS[i]])}</div>
-       </div>`);
+/* big-endian memory accessors */
+function memRdB(a){ return cpu.mem[a & 0xFFFF]; }
+function memWrB(a, v){ cpu.mem[a & 0xFFFF] = v & 0xFF; }
+function memRdW(a){
+  a &= 0xFFFE;
+  return ((cpu.mem[a] << 8) | cpu.mem[a+1]) >>> 0;
+}
+function memWrW(a, v){
+  a &= 0xFFFE;
+  cpu.mem[a]   = (v >>> 8) & 0xFF;
+  cpu.mem[a+1] = v & 0xFF;
+}
+function memRdL(a){
+  a &= 0xFFFE;
+  return ((cpu.mem[a]<<24) | (cpu.mem[a+1]<<16) | (cpu.mem[a+2]<<8) | cpu.mem[a+3]) >>> 0;
+}
+function memWrL(a, v){
+  a &= 0xFFFE;
+  cpu.mem[a]   = (v >>> 24) & 0xFF;
+  cpu.mem[a+1] = (v >>> 16) & 0xFF;
+  cpu.mem[a+2] = (v >>> 8) & 0xFF;
+  cpu.mem[a+3] = v & 0xFF;
+}
+
+function fetchW(){ const v = memRdW(cpu.pc); cpu.pc = (cpu.pc + 2) >>> 0; return v; }
+function fetchL(){ const v = memRdL(cpu.pc); cpu.pc = (cpu.pc + 4) >>> 0; return v; }
+
+function push32(v){ cpu.a[7] = (cpu.a[7] - 4) >>> 0; memWrL(cpu.a[7], v); }
+function pop32(){ const v = memRdL(cpu.a[7]); cpu.a[7] = (cpu.a[7] + 4) >>> 0; return v; }
+
+/* ─── effective address ─── */
+function resolveEA(mode, reg, size){
+  const sz = size === 'B' ? 1 : size === 'W' ? 2 : 4;
+  switch (mode){
+    case 0: return { kind:'Dn', reg };
+    case 1: return { kind:'An', reg };
+    case 2: return { kind:'mem', addr: cpu.a[reg] };
+    case 3: {
+      const a = cpu.a[reg];
+      const step = (reg === 7 && sz === 1) ? 2 : sz; // A7 word-aligned
+      cpu.a[reg] = (a + step) >>> 0;
+      return { kind:'mem', addr: a };
+    }
+    case 4: {
+      const step = (reg === 7 && sz === 1) ? 2 : sz;
+      cpu.a[reg] = (cpu.a[reg] - step) >>> 0;
+      return { kind:'mem', addr: cpu.a[reg] };
+    }
+    case 5: {
+      const disp = sex(fetchW(), 16);
+      return { kind:'mem', addr: (cpu.a[reg] + disp) >>> 0 };
+    }
+    case 7:
+      switch (reg){
+        case 0: return { kind:'mem', addr: sex(fetchW(), 16) >>> 0 };
+        case 1: return { kind:'mem', addr: fetchL() };
+        case 2: {
+          const base = cpu.pc;
+          const disp = sex(fetchW(), 16);
+          return { kind:'mem', addr: (base + disp) >>> 0 };
+        }
+        case 4: {
+          let v;
+          if (size === 'B') v = fetchW() & 0xFF;
+          else if (size === 'W') v = fetchW();
+          else v = fetchL();
+          return { kind:'imm', val: v };
+        }
+      }
+  }
+  throw new Error('EA mode '+mode+'/'+reg+' not supported');
+}
+
+function readEA(ea, size){
+  if (ea.kind === 'imm') return ea.val >>> 0;
+  if (ea.kind === 'Dn'){
+    const v = cpu.d[ea.reg] >>> 0;
+    if (size === 'B') return v & 0xFF;
+    if (size === 'W') return v & 0xFFFF;
+    return v;
+  }
+  if (ea.kind === 'An'){
+    const v = cpu.a[ea.reg] >>> 0;
+    if (size === 'W') return sex(v & 0xFFFF, 16) >>> 0;
+    return v;
+  }
+  if (ea.kind === 'mem'){
+    if (size === 'B') return memRdB(ea.addr);
+    if (size === 'W') return memRdW(ea.addr);
+    return memRdL(ea.addr);
   }
 }
-buildRegs();
 
-function setReg(name, val){
-  val = val >>> 0;
-  if (name in state.d) state.d[name] = val;
-  else if (name in state.a) state.a[name] = val;
-  const el = document.getElementById('v'+name);
-  if (!el) return;
-  el.textContent = hex(val);
-  const wrap = el.closest('.reg');
-  wrap.classList.remove('flash'); void wrap.offsetWidth; wrap.classList.add('flash');
+function writeEA(ea, size, val){
+  if (ea.kind === 'Dn'){
+    const cur = cpu.d[ea.reg] >>> 0;
+    if (size === 'B') cpu.d[ea.reg] = ((cur & ~0xFF) | (val & 0xFF)) | 0;
+    else if (size === 'W') cpu.d[ea.reg] = ((cur & ~0xFFFF) | (val & 0xFFFF)) | 0;
+    else cpu.d[ea.reg] = val | 0;
+    return;
+  }
+  if (ea.kind === 'An'){
+    if (size === 'W') cpu.a[ea.reg] = sex(val & 0xFFFF, 16) >>> 0;
+    else cpu.a[ea.reg] = val >>> 0;
+    return;
+  }
+  if (ea.kind === 'mem'){
+    if (size === 'B') memWrB(ea.addr, val);
+    else if (size === 'W') memWrW(ea.addr, val);
+    else memWrL(ea.addr, val);
+    return;
+  }
+  throw new Error('cannot write EA '+ea.kind);
 }
 
-/* ─── CCR / SR ─── */
-const FLAGS = {T:15, S:13, X:4, N:3, Z:2, V:1, C:0};
-function setFlag(f, on){
-  if (f==='I') return; // group, skip
-  const bit = FLAGS[f]; if (bit===undefined) return;
-  if (on) state.sr |= (1<<bit); else state.sr &= ~(1<<bit);
-  $(`.flag[data-f="${f}"]`).classList.toggle('on', !!on);
-  $('#rSR').textContent = hex(state.sr, 4);
+/* ─── flag helpers ─── */
+function signBit(size){ return size === 'B' ? 0x80 : size === 'W' ? 0x8000 : 0x80000000; }
+function mask(size){ return size === 'B' ? 0xFF : size === 'W' ? 0xFFFF : 0xFFFFFFFF; }
+
+function setLogical(r, size){
+  const m = mask(size), s = signBit(size);
+  fset('N', (r & s) ? 1 : 0);
+  fset('Z', (r & m) === 0 ? 1 : 0);
+  fset('V', 0);
+  fset('C', 0);
+}
+function setArith(a, b, r, isSub, size, updateX){
+  const m = mask(size), s = signBit(size);
+  const am = a & m, bm = b & m, rm = r & m;
+  fset('N', (rm & s) ? 1 : 0);
+  fset('Z', rm === 0 ? 1 : 0);
+  if (isSub){
+    fset('C', am < bm ? 1 : 0); // borrow
+    fset('V', (((am ^ bm) & (am ^ rm)) & s) ? 1 : 0);
+  } else {
+    fset('C', ((am + bm) > m) ? 1 : 0);
+    fset('V', ((~(am ^ bm) & (am ^ rm)) & s) ? 1 : 0);
+  }
+  if (updateX) fset('X', fget('C'));
 }
 
-/* ─── chip SVG ─── */
-const CHIP = {
-  bodyX: 230, bodyY: 90, bodyW: 540, bodyH: 440,
+/* ─── output ─── */
+let output = '';
+function out(s){
+  output += s;
+  const trimmed = output.length > 240 ? output.slice(-240) : output;
+  const clean = trimmed.replace(/\r/g, '').replace(/\n/g, ' ↵ ');
+  $('#footOut').textContent = clean || '—';
+}
+
+/* ─── condition codes (M68K) ─── */
+const COND_NAMES = ['T','F','HI','LS','CC','CS','NE','EQ','VC','VS','PL','MI','GE','LT','GT','LE'];
+function condPasses(c){
+  const N=fget('N'), Z=fget('Z'), C=fget('C'), V=fget('V');
+  switch (c){
+    case 0: return true;
+    case 1: return false;
+    case 2: return C===0 && Z===0;
+    case 3: return C===1 || Z===1;
+    case 4: return C===0;
+    case 5: return C===1;
+    case 6: return Z===0;
+    case 7: return Z===1;
+    case 8: return V===0;
+    case 9: return V===1;
+    case 0xA: return N===0;
+    case 0xB: return N===1;
+    case 0xC: return N===V;
+    case 0xD: return N!==V;
+    case 0xE: return N===V && Z===0;
+    case 0xF: return N!==V || Z===1;
+  }
+  return false;
+}
+
+/* ─── core step ─── */
+function step(){
+  if (cpu.halted) return false;
+  const pcBefore = cpu.pc >>> 0;
+  const op = fetchW();
+  cpu.cycles++;
+  let mn = '--';
+
+  mn = decode(op, pcBefore);
+
+  const opHex = hex(op, 4);
+  const mnCore = mn.split(/[\s.]/)[0];
+  $('#roAddr').textContent = hex(pcBefore, 8);
+  $('#roData').textContent = opHex;
+  $('#roInst').textContent = mnCore;
+  $('#opLabel').textContent = mnCore;
+  $('#chipMn').textContent = mnCore;
+  $('#chipOp').textContent = '0x'+opHex;
+  $('#phaseLabel').textContent = '— ' + mn + ' —';
+  pulse('busAddr'); pulsePins('L', 5);
+  setTimeout(() => { pulse('busData'); pulsePins('R', 5); }, 180);
+
+  renderAll();
+  return !cpu.halted;
+}
+
+function decode(op, pcBefore){
+  // --- Line 0 (immediate ops, bit manipulation) ---
+  if ((op & 0xFF00) === 0x0600) return doImm(op, 'ADDI', false);
+  if ((op & 0xFF00) === 0x0400) return doImm(op, 'SUBI', true);
+  if ((op & 0xFF00) === 0x0C00) return doCmpi(op);
+  if ((op & 0xFF00) === 0x0000) return doImmLogic(op, 'ORI');
+  if ((op & 0xFF00) === 0x0200) return doImmLogic(op, 'ANDI');
+  if ((op & 0xFF00) === 0x0A00) return doImmLogic(op, 'EORI');
+
+  // --- MOVE (bits 15:14 = 00, size in 13:12) ---
+  if ((op & 0xC000) === 0x0000 && (op & 0x3000) !== 0) return doMove(op);
+
+  // --- Line 4: misc (CLR, NEG, NOT, LEA, JSR, JMP, TRAP, RTS, NOP) ---
+  if (op === 0x4E71) return 'NOP';
+  if (op === 0x4E75){ cpu.pc = pop32(); return 'RTS'; }
+  if (op === 0x4E77){ cpu.sr = pop32() & 0xFFFF; cpu.pc = pop32(); return 'RTR'; }
+  if ((op & 0xFFF0) === 0x4E40) return doTrap(op);
+  if ((op & 0xFFC0) === 0x4E80){ // JSR
+    const ea = resolveEA((op>>3)&7, op&7, 'L');
+    if (ea.kind !== 'mem') throw new Error('JSR needs mem EA');
+    push32(cpu.pc); cpu.pc = ea.addr >>> 0;
+    return 'JSR';
+  }
+  if ((op & 0xFFC0) === 0x4EC0){ // JMP
+    const ea = resolveEA((op>>3)&7, op&7, 'L');
+    if (ea.kind !== 'mem') throw new Error('JMP needs mem EA');
+    cpu.pc = ea.addr >>> 0;
+    return 'JMP';
+  }
+  if ((op & 0xF1C0) === 0x41C0){ // LEA
+    const An = (op >> 9) & 7;
+    const ea = resolveEA((op>>3)&7, op&7, 'L');
+    if (ea.kind !== 'mem') throw new Error('LEA needs mem EA');
+    cpu.a[An] = ea.addr >>> 0;
+    return 'LEA';
+  }
+  if ((op & 0xFF00) === 0x4200){ // CLR
+    const sz = (op >> 6) & 3;
+    if (sz === 3) throw new Error('CLR size');
+    const size = sz === 0 ? 'B' : sz === 1 ? 'W' : 'L';
+    const ea = resolveEA((op>>3)&7, op&7, size);
+    writeEA(ea, size, 0);
+    fset('N',0); fset('Z',1); fset('V',0); fset('C',0);
+    return 'CLR.'+size;
+  }
+  if ((op & 0xFF00) === 0x4400){ // NEG
+    const sz = (op >> 6) & 3;
+    if (sz === 3) throw new Error('NEG size');
+    const size = sz === 0 ? 'B' : sz === 1 ? 'W' : 'L';
+    const ea = resolveEA((op>>3)&7, op&7, size);
+    const a = readEA(ea, size);
+    const r = (-a) >>> 0;
+    writeEA(ea, size, r);
+    setArith(0, a, r, true, size, true);
+    return 'NEG.'+size;
+  }
+  if ((op & 0xFF00) === 0x4600){ // NOT
+    const sz = (op >> 6) & 3;
+    if (sz === 3) throw new Error('NOT size');
+    const size = sz === 0 ? 'B' : sz === 1 ? 'W' : 'L';
+    const ea = resolveEA((op>>3)&7, op&7, size);
+    const a = readEA(ea, size);
+    const r = (~a) & mask(size);
+    writeEA(ea, size, r);
+    setLogical(r, size);
+    return 'NOT.'+size;
+  }
+  if ((op & 0xFF00) === 0x4A00){ // TST
+    const sz = (op >> 6) & 3;
+    if (sz === 3) throw new Error('TST size');
+    const size = sz === 0 ? 'B' : sz === 1 ? 'W' : 'L';
+    const ea = resolveEA((op>>3)&7, op&7, size);
+    const v = readEA(ea, size);
+    setLogical(v, size);
+    return 'TST.'+size;
+  }
+
+  // --- Line 5: ADDQ/SUBQ, Scc, DBcc ---
+  if ((op & 0xF000) === 0x5000){
+    if ((op & 0xF8) === 0xC8){ // DBcc (not implemented — fallthrough)
+      throw new Error('DBcc not supported');
+    }
+    return doAddqSubq(op);
+  }
+
+  // --- Line 6: Bcc / BRA / BSR ---
+  if ((op & 0xF000) === 0x6000) return doBranch(op, pcBefore);
+
+  // --- Line 7: MOVEQ ---
+  if ((op & 0xF100) === 0x7000){
+    const Rn = (op >> 9) & 7;
+    const d = sex(op & 0xFF, 8);
+    cpu.d[Rn] = d | 0;
+    setLogical(d >>> 0, 'L');
+    return 'MOVEQ';
+  }
+
+  // --- Line 8/C: OR / AND ---
+  if ((op & 0xF000) === 0x8000) return doAndOr(op, false);
+  if ((op & 0xF000) === 0xC000) return doAndOr(op, true);
+
+  // --- Line 9: SUB / SUBA ---
+  if ((op & 0xF000) === 0x9000) return doAddSub(op, true);
+
+  // --- Line B: CMP / CMPA / EOR ---
+  if ((op & 0xF000) === 0xB000) return doCmpEor(op);
+
+  // --- Line D: ADD / ADDA ---
+  if ((op & 0xF000) === 0xD000) return doAddSub(op, false);
+
+  // --- Line E: shifts/rotates (minimal: ASL/ASR/LSL/LSR Dn by imm) ---
+  if ((op & 0xF000) === 0xE000) return doShift(op);
+
+  throw new Error('unimplemented opcode 0x'+hex(op,4)+' @ '+hex(pcBefore,8));
+}
+
+/* ─── sub-decoders ─── */
+function sizeOf(bits){ return bits === 0 ? 'B' : bits === 1 ? 'W' : 'L'; }
+
+function doMove(op){
+  const sz = (op >> 12) & 3; // 01=B, 10=L, 11=W
+  const size = sz === 1 ? 'B' : sz === 3 ? 'W' : 'L';
+  const srcMode = (op >> 3) & 7, srcReg = op & 7;
+  const dstReg = (op >> 9) & 7, dstMode = (op >> 6) & 7;
+  const srcEA = resolveEA(srcMode, srcReg, size);
+  const val = readEA(srcEA, size);
+  const dstEA = resolveEA(dstMode, dstReg, size);
+  writeEA(dstEA, size, val);
+  if (dstEA.kind !== 'An') setLogical(val, size);
+  return (dstEA.kind === 'An' ? 'MOVEA.' : 'MOVE.') + size;
+}
+
+function doImm(op, mnemonic, isSub){
+  const sz = (op >> 6) & 3;
+  if (sz === 3) throw new Error(mnemonic+' size');
+  const size = sizeOf(sz);
+  let imm;
+  if (size === 'B') imm = fetchW() & 0xFF;
+  else if (size === 'W') imm = fetchW();
+  else imm = fetchL();
+  const ea = resolveEA((op>>3)&7, op&7, size);
+  const a = readEA(ea, size);
+  const r = isSub ? (a - imm) >>> 0 : (a + imm) >>> 0;
+  writeEA(ea, size, r);
+  setArith(a, imm, r, isSub, size, true);
+  return mnemonic+'.'+size;
+}
+
+function doCmpi(op){
+  const sz = (op >> 6) & 3;
+  if (sz === 3) throw new Error('CMPI size');
+  const size = sizeOf(sz);
+  let imm;
+  if (size === 'B') imm = fetchW() & 0xFF;
+  else if (size === 'W') imm = fetchW();
+  else imm = fetchL();
+  const ea = resolveEA((op>>3)&7, op&7, size);
+  const a = readEA(ea, size);
+  const r = (a - imm) >>> 0;
+  setArith(a, imm, r, true, size, false);
+  return 'CMPI.'+size;
+}
+
+function doImmLogic(op, mn){
+  const sz = (op >> 6) & 3;
+  if (sz === 3) throw new Error(mn+' size');
+  const size = sizeOf(sz);
+  let imm;
+  if (size === 'B') imm = fetchW() & 0xFF;
+  else if (size === 'W') imm = fetchW();
+  else imm = fetchL();
+  const ea = resolveEA((op>>3)&7, op&7, size);
+  const a = readEA(ea, size);
+  let r;
+  if (mn === 'ANDI') r = a & imm;
+  else if (mn === 'ORI') r = a | imm;
+  else r = a ^ imm;
+  r = r & mask(size);
+  writeEA(ea, size, r);
+  setLogical(r, size);
+  return mn+'.'+size;
+}
+
+function doAddqSubq(op){
+  let data = (op >> 9) & 7; if (data === 0) data = 8;
+  const isSub = (op >> 8) & 1;
+  const sz = (op >> 6) & 3;
+  if (sz === 3) throw new Error('ADDQ/SUBQ size');
+  const size = sizeOf(sz);
+  const ea = resolveEA((op>>3)&7, op&7, size);
+  if (ea.kind === 'An'){
+    cpu.a[ea.reg] = isSub ? (cpu.a[ea.reg] - data) >>> 0 : (cpu.a[ea.reg] + data) >>> 0;
+    return (isSub ? 'SUBQ.' : 'ADDQ.') + size;
+  }
+  const a = readEA(ea, size);
+  const r = isSub ? (a - data) >>> 0 : (a + data) >>> 0;
+  writeEA(ea, size, r);
+  setArith(a, data, r, isSub, size, true);
+  return (isSub ? 'SUBQ.' : 'ADDQ.') + size;
+}
+
+function doBranch(op, pcBefore){
+  const cond = (op >> 8) & 0xF;
+  let disp = op & 0xFF;
+  let sizeLbl = 'B';
+  if (disp === 0){ disp = sex(fetchW(), 16); sizeLbl = 'W'; }
+  else if (disp === 0xFF){ disp = fetchL() | 0; sizeLbl = 'L'; }
+  else { disp = sex(disp, 8); }
+  const target = (pcBefore + 2 + disp) >>> 0;
+  if (cond === 1){
+    push32(cpu.pc);
+    cpu.pc = target;
+    return 'BSR.'+sizeLbl;
+  }
+  if (condPasses(cond)) cpu.pc = target;
+  const name = cond === 0 ? 'BRA' : 'B'+COND_NAMES[cond];
+  return name+'.'+sizeLbl;
+}
+
+function doAddSub(op, isSub){
+  const Rn = (op >> 9) & 7;
+  const opMode = (op >> 6) & 7;
+  const srcEA = resolveEA((op>>3)&7, op&7, opMode === 3 || opMode === 7 ? (opMode===3?'W':'L') : sizeOf(opMode & 3));
+  if (opMode === 3 || opMode === 7){
+    // ADDA/SUBA — no flags
+    const size = opMode === 3 ? 'W' : 'L';
+    let v = readEA(srcEA, size);
+    if (size === 'W') v = sex(v, 16) >>> 0;
+    cpu.a[Rn] = isSub ? (cpu.a[Rn] - v) >>> 0 : (cpu.a[Rn] + v) >>> 0;
+    return (isSub ? 'SUBA.' : 'ADDA.') + size;
+  }
+  const dir = (opMode & 4) ? 'ea' : 'dn';
+  const size = sizeOf(opMode & 3);
+  const v = readEA(srcEA, size);
+  if (dir === 'dn'){
+    const dnVal = readEA({kind:'Dn',reg:Rn}, size);
+    const r = isSub ? (dnVal - v) >>> 0 : (dnVal + v) >>> 0;
+    writeEA({kind:'Dn',reg:Rn}, size, r);
+    setArith(dnVal, v, r, isSub, size, true);
+    return (isSub ? 'SUB.' : 'ADD.') + size;
+  } else {
+    const dnVal = readEA({kind:'Dn',reg:Rn}, size);
+    const r = isSub ? (v - dnVal) >>> 0 : (v + dnVal) >>> 0;
+    writeEA(srcEA, size, r);
+    setArith(v, dnVal, r, isSub, size, true);
+    return (isSub ? 'SUB.' : 'ADD.') + size;
+  }
+}
+
+function doAndOr(op, isAnd){
+  const Rn = (op >> 9) & 7;
+  const opMode = (op >> 6) & 7;
+  // opMode 011/111 are MULU/MULS and DIVU/DIVS (we skip here)
+  if (opMode === 3 || opMode === 7){
+    throw new Error((isAnd ? 'MULU/MULS' : 'DIVU/DIVS') + ' not supported');
+  }
+  const size = sizeOf(opMode & 3);
+  const dir = (opMode & 4) ? 'ea' : 'dn';
+  const srcEA = resolveEA((op>>3)&7, op&7, size);
+  const v = readEA(srcEA, size);
+  const dnVal = readEA({kind:'Dn',reg:Rn}, size);
+  let r;
+  if (isAnd) r = (dnVal & v) & mask(size);
+  else       r = (dnVal | v) & mask(size);
+  if (dir === 'dn') writeEA({kind:'Dn',reg:Rn}, size, r);
+  else              writeEA(srcEA, size, r);
+  setLogical(r, size);
+  return (isAnd ? 'AND.' : 'OR.') + size;
+}
+
+function doCmpEor(op){
+  const Rn = (op >> 9) & 7;
+  const opMode = (op >> 6) & 7;
+  if (opMode === 3 || opMode === 7){
+    // CMPA
+    const size = opMode === 3 ? 'W' : 'L';
+    const srcEA = resolveEA((op>>3)&7, op&7, size);
+    let v = readEA(srcEA, size);
+    if (size === 'W') v = sex(v, 16) >>> 0;
+    const a = cpu.a[Rn] >>> 0;
+    const r = (a - v) >>> 0;
+    setArith(a, v, r, true, 'L', false);
+    return 'CMPA.'+size;
+  }
+  const size = sizeOf(opMode & 3);
+  const srcEA = resolveEA((op>>3)&7, op&7, size);
+  const v = readEA(srcEA, size);
+  const dnVal = readEA({kind:'Dn',reg:Rn}, size);
+  if (opMode & 4){
+    // EOR Dn, <ea>
+    const r = (dnVal ^ v) & mask(size);
+    writeEA(srcEA, size, r);
+    setLogical(r, size);
+    return 'EOR.'+size;
+  } else {
+    // CMP <ea>, Dn
+    const r = (dnVal - v) >>> 0;
+    setArith(dnVal, v, r, true, size, false);
+    return 'CMP.'+size;
+  }
+}
+
+function doShift(op){
+  // minimal: register-direct Dn, static or register count
+  // E X X X S S D R R i R R R
+  // bits 7:6 size, bit 8 dir (0=right, 1=left), bit 5 count(i=static or r=register),
+  // bits 4:3 type (00=AS, 01=LS, 10=RO X, 11=RO)
+  const sz = (op >> 6) & 3;
+  if (sz === 3){
+    // memory shift by 1 — not implemented
+    throw new Error('memory shift not supported');
+  }
+  const size = sizeOf(sz);
+  const left = (op >> 8) & 1;
+  const useReg = (op >> 5) & 1;
+  const type = (op >> 3) & 3;
+  const reg = op & 7;
+  let count;
+  if (useReg) count = (cpu.d[(op>>9)&7] >>> 0) % 64;
+  else { let c = (op >> 9) & 7; count = c === 0 ? 8 : c; }
+  let v = readEA({kind:'Dn',reg}, size) >>> 0;
+  let carry = 0, out;
+  const sz_bits = size === 'B' ? 8 : size === 'W' ? 16 : 32;
+  const m = mask(size);
+  if (left){
+    out = v;
+    for (let i=0; i<count; i++){
+      carry = (out >>> (sz_bits-1)) & 1;
+      out = (out << 1) & m;
+    }
+  } else {
+    out = v;
+    for (let i=0; i<count; i++){
+      carry = out & 1;
+      if (type === 0){ // ASR: preserve sign
+        const sign = (out >>> (sz_bits-1)) & 1;
+        out = (out >>> 1) | (sign << (sz_bits-1));
+      } else { // LSR / ROR (minimal: treat all right as LSR)
+        out = (out >>> 1);
+      }
+    }
+  }
+  out &= m;
+  writeEA({kind:'Dn',reg}, size, out);
+  fset('C', count === 0 ? 0 : carry);
+  fset('X', count === 0 ? fget('X') : carry);
+  setLogical(out, size);
+  if (count === 0){ fset('V', 0); }
+  const name = (type === 0 ? 'AS' : type === 1 ? 'LS' : type === 2 ? 'ROX' : 'RO') + (left ? 'L' : 'R');
+  return name+'.'+size;
+}
+
+function doTrap(op){
+  const n = op & 0xF;
+  if (n === 0){ cpu.halted = true; return 'TRAP #0 (exit)'; }
+  if (n === 1){ out(String.fromCharCode(cpu.d[0] & 0xFF)); return 'TRAP #1'; }
+  if (n === 2){
+    let p = cpu.a[1] >>> 0;
+    let g = 0;
+    while (g++ < 4096){
+      const b = memRdB(p++);
+      if (b === 0) break;
+      out(String.fromCharCode(b));
+    }
+    return 'TRAP #2';
+  }
+  return 'TRAP #'+n;
+}
+
+/* ─── two-pass assembler ─── */
+const COND_MAP = {
+  T:0,F:1,HI:2,LS:3,CC:4,HS:4,CS:5,LO:5,NE:6,EQ:7,
+  VC:8,VS:9,PL:10,MI:11,GE:12,LT:13,GT:14,LE:15,
+  RA:0, SR:1 // for BRA (not a cond), BSR (not a cond) — handled specially
 };
-function buildChip(){
-  const svg = $('#chipSvg');
-  const body = $('#chipBody');
-  const pins = $('#pinsLayer');
-  const labels = $('#labelLayer');
-  const bus = $('#busLayer');
-  body.innerHTML = pins.innerHTML = labels.innerHTML = bus.innerHTML = '';
 
-  // body ring + body
+function splitOperands(s){
+  const parts = [];
+  let depth = 0, inStr = null, cur = '';
+  for (let i=0; i<s.length; i++){
+    const ch = s[i];
+    if (inStr){
+      cur += ch;
+      if (ch === '\\' && i+1 < s.length){ cur += s[++i]; continue; }
+      if (ch === inStr) inStr = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"'){ inStr = ch; cur += ch; continue; }
+    if (ch === '(' || ch === '['){ depth++; cur += ch; continue; }
+    if (ch === ')' || ch === ']'){ depth--; cur += ch; continue; }
+    if (ch === ',' && depth === 0){ parts.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
+}
+
+function parseNum(tok){
+  let s = tok.trim();
+  if (s.startsWith('#')) s = s.slice(1).trim();
+  const neg = s.startsWith('-');
+  if (neg) s = s.slice(1).trim();
+  const ch = s.match(/^'(\\.|.)'$/);
+  if (ch){
+    let c = ch[1];
+    if (c.startsWith('\\')){
+      const map = { n:10, r:13, t:9, '0':0, '\\':92, "'":39, '"':34 };
+      if (!(c[1] in map)) throw new Error('bad escape '+c);
+      return (neg ? -1 : 1) * map[c[1]];
+    }
+    return (neg ? -1 : 1) * c.charCodeAt(0);
+  }
+  let v;
+  if (s.startsWith('$')) v = parseInt(s.slice(1), 16);
+  else if (s.startsWith('%')) v = parseInt(s.slice(1), 2);
+  else if (/^0x/i.test(s)) v = parseInt(s.slice(2), 16);
+  else v = parseInt(s, 10);
+  if (isNaN(v)) throw new Error('bad number: '+tok);
+  return (neg ? -v : v) | 0;
+}
+
+function resolveExpr(tok, labels){
+  const t = tok.trim();
+  if (/^'(\\.|.)'$/.test(t)) return parseNum(t);
+  if (/^[#$%\-0-9]/.test(t) || /^0x/i.test(t)) return parseNum(t);
+  const name = t.toUpperCase();
+  if (!(name in labels)) throw new Error('unknown symbol: '+t);
+  return labels[name];
+}
+
+function parseReg(tok){
+  const t = tok.trim().toUpperCase();
+  if (t === 'SP') return { kind:'An', reg:7 };
+  if (t === 'PC') return { kind:'PC' };
+  const m = t.match(/^([DA])([0-7])$/);
+  if (!m) throw new Error('not a register: '+tok);
+  return { kind: m[1] === 'D' ? 'Dn' : 'An', reg: Number(m[2]) };
+}
+
+/* parse an effective-address operand into {mode, reg, exts: [], kind} */
+function parseEA(tok, size, addr, labels){
+  const t = tok.trim();
+
+  // immediate
+  if (t.startsWith('#')){
+    const v = resolveExpr(t, labels) >>> 0;
+    let exts;
+    if (size === 'B') exts = [v & 0xFFFF];
+    else if (size === 'W') exts = [v & 0xFFFF];
+    else exts = [(v >>> 16) & 0xFFFF, v & 0xFFFF];
+    return { mode:7, reg:4, exts };
+  }
+
+  // register direct
+  if (/^[DA][0-7]$/i.test(t) || /^SP$/i.test(t)){
+    const r = parseReg(t);
+    return { mode: r.kind === 'Dn' ? 0 : 1, reg: r.reg, exts:[] };
+  }
+
+  // (An) or (An)+ or -(An) or (d, An) or (d, PC)
+  const paren = t.match(/^(-?)\((.+)\)(\+?)$/);
+  if (paren){
+    const pre = paren[1] === '-';
+    const post = paren[3] === '+';
+    const inside = paren[2];
+    const parts = splitOperands(inside);
+    if (parts.length === 1){
+      // (An) or (An)+ or -(An)
+      const r = parseReg(parts[0]);
+      if (r.kind !== 'An') throw new Error('indirect needs An: '+tok);
+      if (pre && post) throw new Error('bad EA: '+tok);
+      if (pre) return { mode:4, reg:r.reg, exts:[] };
+      if (post) return { mode:3, reg:r.reg, exts:[] };
+      return { mode:2, reg:r.reg, exts:[] };
+    }
+    if (parts.length === 2){
+      // (d, An) or (d, PC)
+      if (pre || post) throw new Error('bad EA: '+tok);
+      const d = resolveExpr(parts[0], labels) | 0;
+      const second = parts[1].trim().toUpperCase();
+      if (second === 'PC'){
+        return { mode:7, reg:2, exts:[d & 0xFFFF] };
+      }
+      const r = parseReg(second);
+      if (r.kind !== 'An') throw new Error('indirect needs An: '+tok);
+      return { mode:5, reg:r.reg, exts:[d & 0xFFFF] };
+    }
+  }
+
+  // d(An) classic form: 4(A1)
+  const d_an = t.match(/^(-?[\$\%0-9][^()]*)\((.+)\)$/);
+  if (d_an){
+    const d = resolveExpr(d_an[1], labels) | 0;
+    const inner = d_an[2].trim().toUpperCase();
+    if (inner === 'PC'){
+      return { mode:7, reg:2, exts:[d & 0xFFFF] };
+    }
+    const r = parseReg(inner);
+    if (r.kind !== 'An') throw new Error('need An: '+tok);
+    return { mode:5, reg:r.reg, exts:[d & 0xFFFF] };
+  }
+
+  // absolute (short/long) or label
+  const v = resolveExpr(t, labels) >>> 0;
+  // emit absolute long for simplicity (safe but 2 bytes larger than short)
+  return { mode:7, reg:1, exts:[(v >>> 16) & 0xFFFF, v & 0xFFFF] };
+}
+
+/* mnemonic parse: returns {op, size, cond?} */
+function parseMn(raw){
+  let m = raw.toUpperCase();
+  let size = null;
+  const dotIdx = m.indexOf('.');
+  if (dotIdx > 0){
+    const s = m.slice(dotIdx+1);
+    if (!['B','W','L'].includes(s)) throw new Error('bad size '+s);
+    size = s;
+    m = m.slice(0, dotIdx);
+  }
+  // Bcc: B + cond (NE, EQ, GE, …). Also BRA, BSR.
+  if (m.length >= 2 && m.startsWith('B')){
+    const tail = m.slice(1);
+    if (tail === 'RA'){ return { op:'BRA', size }; }
+    if (tail === 'SR'){ return { op:'BSR', size }; }
+    if (COND_MAP[tail] !== undefined){ return { op:'Bcc', cond: COND_MAP[tail], size, raw:m }; }
+  }
+  return { op:m, size };
+}
+
+/* encode a specific instruction and return words */
+function encodeInstr(raw, operands, addr, labels){
+  const info = parseMn(raw);
+  const op = info.op;
+  const size = info.size;
+
+  const emit = (words) => words;
+
+  switch (op){
+    case 'NOP': return [0x4E71];
+    case 'RTS': return [0x4E75];
+    case 'TRAP': {
+      const n = resolveExpr(operands[0], labels) & 0xF;
+      return [0x4E40 | n];
+    }
+    case 'MOVEQ': {
+      const Dn = parseReg(operands[1]);
+      if (Dn.kind !== 'Dn') throw new Error('MOVEQ dest must be Dn');
+      const v = resolveExpr(operands[0], labels) | 0;
+      if (v < -128 || v > 127) throw new Error('MOVEQ immediate out of range');
+      return [0x7000 | (Dn.reg << 9) | (v & 0xFF)];
+    }
+    case 'MOVE':
+    case 'MOVEA': {
+      const sz = size || 'W';
+      // auto-promote MOVE to An as MOVEA
+      const dstRaw = operands[1];
+      const dst = parseEA(dstRaw, sz, addr, labels);
+      const src = parseEA(operands[0], sz, addr, labels);
+      const sizeBits = sz === 'B' ? 1 : sz === 'W' ? 3 : 2;
+      if (sz === 'B' && dst.mode === 1){
+        throw new Error('MOVEA.B not allowed');
+      }
+      const w = ((sizeBits & 3) << 12)
+              | ((dst.reg & 7) << 9)
+              | ((dst.mode & 7) << 6)
+              | ((src.mode & 7) << 3)
+              | (src.reg & 7);
+      return [w, ...src.exts, ...dst.exts];
+    }
+    case 'LEA': {
+      const sz = size || 'L';
+      if (sz !== 'L') throw new Error('LEA must be .L');
+      const an = parseReg(operands[1]);
+      if (an.kind !== 'An') throw new Error('LEA dest must be An');
+      const src = parseEA(operands[0], 'L', addr, labels);
+      // source must be a control-alterable (we accept 2, 5, 7/0, 7/1, 7/2)
+      const w = 0x41C0 | (an.reg << 9) | ((src.mode & 7) << 3) | (src.reg & 7);
+      return [w, ...src.exts];
+    }
+    case 'JMP':
+    case 'JSR': {
+      const src = parseEA(operands[0], 'L', addr, labels);
+      const base = op === 'JMP' ? 0x4EC0 : 0x4E80;
+      return [base | ((src.mode & 7) << 3) | (src.reg & 7), ...src.exts];
+    }
+    case 'CLR':
+    case 'NEG':
+    case 'NOT':
+    case 'TST': {
+      const sz = size || 'W';
+      const szBits = sz === 'B' ? 0 : sz === 'W' ? 1 : 2;
+      const dst = parseEA(operands[0], sz, addr, labels);
+      const base = { CLR:0x4200, NEG:0x4400, NOT:0x4600, TST:0x4A00 }[op];
+      return [base | (szBits << 6) | ((dst.mode & 7) << 3) | (dst.reg & 7), ...dst.exts];
+    }
+    case 'ADDQ':
+    case 'SUBQ': {
+      const sz = size || 'W';
+      const szBits = sz === 'B' ? 0 : sz === 'W' ? 1 : 2;
+      const immTok = operands[0];
+      let data = resolveExpr(immTok, labels);
+      if (data < 1 || data > 8) throw new Error(op+' needs 1..8');
+      const data3 = data === 8 ? 0 : data;
+      const dst = parseEA(operands[1], sz, addr, labels);
+      const isSub = op === 'SUBQ' ? 1 : 0;
+      const w = 0x5000 | (data3 << 9) | (isSub << 8) | (szBits << 6) | ((dst.mode & 7) << 3) | (dst.reg & 7);
+      return [w, ...dst.exts];
+    }
+    case 'ADDI': case 'SUBI': case 'ANDI': case 'ORI': case 'EORI': case 'CMPI': {
+      const sz = size || 'W';
+      const szBits = sz === 'B' ? 0 : sz === 'W' ? 1 : 2;
+      const immV = resolveExpr(operands[0], labels) >>> 0;
+      const dst = parseEA(operands[1], sz, addr, labels);
+      const base = { ORI:0x0000, ANDI:0x0200, SUBI:0x0400, ADDI:0x0600, EORI:0x0A00, CMPI:0x0C00 }[op];
+      const exts = sz === 'L'
+        ? [(immV >>> 16) & 0xFFFF, immV & 0xFFFF]
+        : [immV & 0xFFFF];
+      return [base | (szBits << 6) | ((dst.mode & 7) << 3) | (dst.reg & 7), ...exts, ...dst.exts];
+    }
+    case 'ADD': case 'SUB': case 'CMP': case 'AND': case 'OR': case 'EOR': {
+      // auto-promote #imm,<ea> to ADDI/SUBI/...; An dst to ADDA/SUBA/CMPA
+      const sz = size || 'W';
+      const [srcTok, dstTok] = operands;
+      const srcIsImm = srcTok.startsWith('#');
+      const dstReg = /^(A[0-7]|SP)$/i.test(dstTok) ? parseReg(dstTok) : null;
+      if (srcIsImm){
+        const auto = { ADD:'ADDI', SUB:'SUBI', CMP:'CMPI', AND:'ANDI', OR:'ORI', EOR:'EORI' }[op];
+        return encodeInstr(auto+(size?'.'+size:''), operands, addr, labels);
+      }
+      if (dstReg && dstReg.kind === 'An'){
+        if (op === 'ADD' || op === 'SUB' || op === 'CMP'){
+          const szBits = sz === 'W' ? 3 : 7;
+          const src = parseEA(srcTok, sz, addr, labels);
+          const base = op === 'ADD' ? 0xD000 : op === 'SUB' ? 0x9000 : 0xB000;
+          const w = base | (dstReg.reg << 9) | (szBits << 6) | ((src.mode & 7) << 3) | (src.reg & 7);
+          return [w, ...src.exts];
+        }
+      }
+      // ADD/SUB/CMP/AND/OR/EOR with Dn as one op
+      const szBits = sz === 'B' ? 0 : sz === 'W' ? 1 : 2;
+      const base = { ADD:0xD000, SUB:0x9000, CMP:0xB000, AND:0xC000, OR:0x8000, EOR:0xB000 }[op];
+      // decide direction and which is Dn
+      const srcReg = /^D[0-7]$/i.test(srcTok) ? parseReg(srcTok) : null;
+      const dReg = /^D[0-7]$/i.test(dstTok) ? parseReg(dstTok) : null;
+      if (dReg && dReg.kind === 'Dn' && !/^#/.test(srcTok)){
+        // <ea>, Dn (dir=0) — only valid for ADD/SUB/CMP/AND/OR
+        if (op === 'EOR'){
+          if (!srcReg) throw new Error('EOR needs Dn as source');
+          const src = srcReg; const dst = parseEA(dstTok, sz, addr, labels);
+          const w = base | (src.reg << 9) | ((0b100 | szBits) << 6) | ((dst.mode & 7) << 3) | (dst.reg & 7);
+          return [w, ...dst.exts];
+        }
+        const src = parseEA(srcTok, sz, addr, labels);
+        const w = base | (dReg.reg << 9) | ((0b000 | szBits) << 6) | ((src.mode & 7) << 3) | (src.reg & 7);
+        return [w, ...src.exts];
+      }
+      if (srcReg && srcReg.kind === 'Dn'){
+        // Dn, <ea> (dir=1)
+        if (op === 'CMP') throw new Error('CMP Dn, <ea> not supported — use CMP <ea>, Dn');
+        const dst = parseEA(dstTok, sz, addr, labels);
+        const w = base | (srcReg.reg << 9) | ((0b100 | szBits) << 6) | ((dst.mode & 7) << 3) | (dst.reg & 7);
+        return [w, ...dst.exts];
+      }
+      throw new Error(op+' requires at least one Dn operand');
+    }
+    case 'BRA': case 'BSR': case 'Bcc': {
+      const cond = op === 'BRA' ? 0 : op === 'BSR' ? 1 : info.cond;
+      const target = resolveExpr(operands[0], labels);
+      let disp = target - (addr + 2);
+      const sz = size || (disp >= -128 && disp <= 127 && disp !== 0 ? 'B' : 'W');
+      if (sz === 'B'){
+        if (disp < -128 || disp > 127 || disp === 0) throw new Error('branch out of short range');
+        return [0x6000 | (cond << 8) | (disp & 0xFF)];
+      }
+      if (sz === 'W'){
+        disp = target - (addr + 2);
+        if (disp < -0x8000 || disp > 0x7FFF) throw new Error('branch out of word range');
+        return [0x6000 | (cond << 8) | 0x00, disp & 0xFFFF];
+      }
+      throw new Error('.L branches not supported');
+    }
+    case 'ASL': case 'ASR': case 'LSL': case 'LSR': case 'ROL': case 'ROR':
+    case 'ROXL': case 'ROXR': {
+      const sz = size || 'W';
+      const szBits = sz === 'B' ? 0 : sz === 'W' ? 1 : 2;
+      const left = op.endsWith('L') ? 1 : 0;
+      const typeBits = op.startsWith('AS') ? 0 : op.startsWith('LS') ? 1 : op.startsWith('ROX') ? 2 : 3;
+      // Dn-count or static count,Dn
+      const first = operands[0];
+      const dst = parseReg(operands[1]);
+      if (dst.kind !== 'Dn') throw new Error(op+' needs Dn destination');
+      let countField, useReg;
+      if (first.startsWith('#')){
+        const v = resolveExpr(first, labels);
+        if (v < 1 || v > 8) throw new Error('shift count 1..8');
+        countField = v === 8 ? 0 : v;
+        useReg = 0;
+      } else {
+        const r = parseReg(first);
+        if (r.kind !== 'Dn') throw new Error('shift count reg must be Dn');
+        countField = r.reg; useReg = 1;
+      }
+      const w = 0xE000 | (countField << 9) | (left << 8) | (szBits << 6) | (useReg << 5) | (typeBits << 3) | dst.reg;
+      return [w];
+    }
+  }
+  throw new Error('cannot encode '+op);
+}
+
+/* conservative size estimate for pass 1 (in bytes). */
+function sizeEstimate(raw, operands){
+  const info = parseMn(raw);
+  const op = info.op;
+  const size = info.size || 'W';
+  const sz = size === 'B' ? 0 : size === 'W' ? 2 : 4;
+  switch (op){
+    case 'NOP': case 'RTS': case 'TRAP': return 2;
+    case 'MOVEQ': return 2;
+    case 'MOVE': case 'MOVEA':
+      return 2 + eaExtLen(operands[0], size) + eaExtLen(operands[1], size);
+    case 'LEA':
+      return 2 + eaExtLen(operands[0], 'L');
+    case 'JMP': case 'JSR':
+      return 2 + eaExtLen(operands[0], 'L');
+    case 'CLR': case 'NEG': case 'NOT': case 'TST':
+      return 2 + eaExtLen(operands[0], size);
+    case 'ADDQ': case 'SUBQ':
+      return 2 + eaExtLen(operands[1], size);
+    case 'ADDI': case 'SUBI': case 'ANDI': case 'ORI': case 'EORI': case 'CMPI':
+      return 2 + (size === 'L' ? 4 : 2) + eaExtLen(operands[1], size);
+    case 'ADD': case 'SUB': case 'CMP': case 'AND': case 'OR': case 'EOR': {
+      // may route to ADDI/SUBI/... or ADDA/SUBA/CMPA
+      if (operands[0].startsWith('#')){
+        return 2 + (size === 'L' ? 4 : 2) + eaExtLen(operands[1], size);
+      }
+      return 2 + eaExtLen(operands[0], size) + eaExtLen(operands[1], size);
+    }
+    case 'BRA': case 'BSR': case 'Bcc': {
+      return size === 'L' ? 6 : size === 'W' ? 4 : 2;
+    }
+    case 'ASL': case 'ASR': case 'LSL': case 'LSR': case 'ROL': case 'ROR': case 'ROXL': case 'ROXR':
+      return 2;
+  }
+  return 2;
+}
+
+/* extension words length for an operand (0, 2, 4 bytes) */
+function eaExtLen(tok, size){
+  const t = tok.trim();
+  if (t.startsWith('#')){
+    return size === 'L' ? 4 : 2;
+  }
+  if (/^[DA][0-7]$/i.test(t) || /^SP$/i.test(t) || /^PC$/i.test(t)) return 0;
+  const paren = t.match(/^(-?)\((.+)\)(\+?)$/);
+  if (paren){
+    const parts = splitOperands(paren[2]);
+    if (parts.length === 1) return 0;
+    if (parts.length === 2) return 2;
+  }
+  const d_an = t.match(/^(-?[\$\%0-9][^()]*)\((.+)\)$/);
+  if (d_an) return 2;
+  // absolute long default
+  return 4;
+}
+
+/* top-level assembler */
+function assemble(source){
+  const lines = source.split('\n');
+  const labels = {};
+  let origin = 0x1000;
+  let addr = origin;
+
+  // pass 1
+  const items = [];
+  for (let li=0; li<lines.length; li++){
+    let line = lines[li];
+    // strip comments: ; everywhere, or * at col 1
+    if (/^\s*\*/.test(line)) line = '';
+    line = line.replace(/;.*$/, '');
+    // label: non-indented identifier at start, optionally with trailing colon
+    let labelName = null;
+    const labMatch = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*:?\s*(.*)$/);
+    if (labMatch && !/^[\s*]/.test(lines[li])){
+      labelName = labMatch[1];
+      line = labMatch[2];
+    }
+    line = line.trim();
+    if (labelName){
+      labels[labelName.toUpperCase()] = addr;
+    }
+    if (!line) continue;
+
+    const spaceIdx = line.search(/\s/);
+    let mnRaw, restStr;
+    if (spaceIdx === -1){ mnRaw = line; restStr = ''; }
+    else { mnRaw = line.slice(0, spaceIdx); restStr = line.slice(spaceIdx+1).trim(); }
+
+    const mnU = mnRaw.toUpperCase();
+    // directives
+    if (mnU === 'ORG'){
+      origin = resolveExpr(restStr, labels) >>> 0;
+      addr = origin;
+      continue;
+    }
+    if (mnU === 'EQU'){
+      if (!labelName) throw new Error('EQU needs a label');
+      labels[labelName.toUpperCase()] = resolveExpr(restStr, labels);
+      continue;
+    }
+    if (mnU === 'END') continue;
+    if (mnU === 'DC.B' || mnU === 'DC.W' || mnU === 'DC.L'){
+      const parts = splitOperands(restStr);
+      const bytes = [];
+      for (const p of parts){
+        if (/^["']/.test(p)){
+          const q = p[0];
+          if (p[p.length-1] !== q) throw new Error('unterminated string on line '+(li+1));
+          for (let k=1; k<p.length-1; k++){
+            let c = p[k];
+            if (c === '\\' && k+1 < p.length-1){
+              const esc = p[++k];
+              const m = { n:10, r:13, t:9, '0':0, '\\':92, '"':34, "'":39 };
+              if (!(esc in m)) throw new Error('bad escape \\'+esc);
+              bytes.push(m[esc]);
+            } else bytes.push(c.charCodeAt(0));
+          }
+        } else {
+          const v = resolveExpr(p, labels) | 0;
+          if (mnU === 'DC.B'){ bytes.push(v & 0xFF); }
+          else if (mnU === 'DC.W'){ bytes.push((v >> 8) & 0xFF); bytes.push(v & 0xFF); }
+          else { bytes.push((v>>24)&0xFF, (v>>16)&0xFF, (v>>8)&0xFF, v&0xFF); }
+        }
+      }
+      items.push({ kind:'data', addr, lineNo: li+1, bytes });
+      addr += bytes.length;
+      continue;
+    }
+    if (mnU === 'DS.B' || mnU === 'DS.W' || mnU === 'DS.L'){
+      const n = resolveExpr(restStr, labels) | 0;
+      const unit = mnU === 'DS.B' ? 1 : mnU === 'DS.W' ? 2 : 4;
+      items.push({ kind:'data', addr, lineNo: li+1, bytes: new Array(n*unit).fill(0) });
+      addr += n*unit;
+      continue;
+    }
+    if (mnU === 'ALIGN' || mnU === '.ALIGN'){
+      const al = restStr ? parseNum(restStr) : 2;
+      while (addr % al) addr++;
+      continue;
+    }
+    if (mnU === 'EVEN'){
+      if (addr & 1) addr++;
+      continue;
+    }
+
+    // instruction
+    const operands = restStr ? splitOperands(restStr) : [];
+    const sz = sizeEstimate(mnRaw, operands);
+    items.push({ kind:'instr', addr, lineNo: li+1, mn: mnRaw, operands });
+    addr += sz;
+  }
+
+  // pass 2
+  const image = new Uint8Array(0x10000);
+  const lineForAddr = {};
+  for (const it of items){
+    lineForAddr[it.addr] = it.lineNo;
+    if (it.kind === 'data'){
+      for (let k=0; k<it.bytes.length; k++){
+        image[(it.addr + k) & 0xFFFF] = it.bytes[k] & 0xFF;
+      }
+      continue;
+    }
+    try {
+      const words = encodeInstr(it.mn, it.operands, it.addr, labels);
+      for (let k=0; k<words.length; k++){
+        const a = (it.addr + k*2) & 0xFFFF;
+        image[a]   = (words[k] >>> 8) & 0xFF;
+        image[a+1] = words[k] & 0xFF;
+      }
+    } catch (e){
+      throw new Error('line '+it.lineNo+': '+e.message);
+    }
+  }
+
+  return { image, origin, labels, lineForAddr };
+}
+
+/* ─── chip (DIP-64, pins on all four sides) ─── */
+const CHIP = { bodyX:230, bodyY:90, bodyW:540, bodyH:440 };
+function buildChip(){
+  const body = $('#chipBody'), pins = $('#pinsLayer'),
+        labels = $('#labelLayer'), bus = $('#busLayer');
+  body.innerHTML = pins.innerHTML = labels.innerHTML = bus.innerHTML = '';
   body.insertAdjacentHTML('beforeend',
     `<rect class="body-ring" x="${CHIP.bodyX-10}" y="${CHIP.bodyY-10}"
-       width="${CHIP.bodyW+20}" height="${CHIP.bodyH+20}" rx="6"/>`);
-  body.insertAdjacentHTML('beforeend',
-    `<rect class="body" x="${CHIP.bodyX}" y="${CHIP.bodyY}"
-       width="${CHIP.bodyW}" height="${CHIP.bodyH}" rx="4"/>`);
-  // notch
-  body.insertAdjacentHTML('beforeend',
-    `<rect class="notch" x="${CHIP.bodyX + CHIP.bodyW/2 - 14}" y="${CHIP.bodyY-1}"
+       width="${CHIP.bodyW+20}" height="${CHIP.bodyH+20}" rx="6"/>
+     <rect class="body" x="${CHIP.bodyX}" y="${CHIP.bodyY}"
+       width="${CHIP.bodyW}" height="${CHIP.bodyH}" rx="4"/>
+     <rect class="notch" x="${CHIP.bodyX + CHIP.bodyW/2 - 14}" y="${CHIP.bodyY-1}"
        width="28" height="12" rx="4"/>`);
-
-  // pins: 32 per side (DIP-64) — represented with 16 per side for clarity
-  const perSide = 16;
-  const pinW = 10, pinH = 6;
-  for (let i=0;i<perSide;i++){
+  const perSide = 16, pinW = 10, pinH = 6;
+  for (let i=0; i<perSide; i++){
     const t = (i+0.5) / perSide;
     const y = CHIP.bodyY + t * CHIP.bodyH;
-    // left
     pins.insertAdjacentHTML('beforeend',
       `<rect class="pin" data-side="L" data-i="${i}"
          x="${CHIP.bodyX - pinW - 2}" y="${y-pinH/2}"
-         width="${pinW}" height="${pinH}" rx="1"/>`);
-    // right
-    pins.insertAdjacentHTML('beforeend',
-      `<rect class="pin" data-side="R" data-i="${i}"
+         width="${pinW}" height="${pinH}" rx="1"/>
+       <rect class="pin" data-side="R" data-i="${i}"
          x="${CHIP.bodyX + CHIP.bodyW + 2}" y="${y-pinH/2}"
          width="${pinW}" height="${pinH}" rx="1"/>`);
   }
-  // top / bottom pins (another 16 each)
-  for (let i=0;i<perSide;i++){
+  for (let i=0; i<perSide; i++){
     const t = (i+0.5) / perSide;
     const x = CHIP.bodyX + t * CHIP.bodyW;
     pins.insertAdjacentHTML('beforeend',
       `<rect class="pin" data-side="T" data-i="${i}"
          x="${x-pinH/2}" y="${CHIP.bodyY - pinW - 2}"
-         width="${pinH}" height="${pinW}" rx="1"/>`);
-    pins.insertAdjacentHTML('beforeend',
-      `<rect class="pin" data-side="B" data-i="${i}"
+         width="${pinH}" height="${pinW}" rx="1"/>
+       <rect class="pin" data-side="B" data-i="${i}"
          x="${x-pinH/2}" y="${CHIP.bodyY + CHIP.bodyH + 2}"
          width="${pinH}" height="${pinW}" rx="1"/>`);
   }
-
-  // chip label
   labels.insertAdjacentHTML('beforeend',
-    `<text class="title" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + 36}">MOTOROLA · MC68000 · HMOS</text>`);
-  labels.insertAdjacentHTML('beforeend',
-    `<text class="mn" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH/2 + 10}" id="chipMn">MOVE.L</text>`);
-  labels.insertAdjacentHTML('beforeend',
-    `<text class="ophex" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH/2 + 46}" id="chipOp">0x4E71</text>`);
-  labels.insertAdjacentHTML('beforeend',
-    `<text class="brand-mk" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH - 18}">© 1979 · 16/32‑BIT · DIP‑64</text>`);
-
-  // buses (address top, data bottom)
+    `<text class="title" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + 36}">MOTOROLA · MC68000 · HMOS</text>
+     <text class="mn" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH/2 + 10}" id="chipMn">NOP</text>
+     <text class="ophex" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH/2 + 46}" id="chipOp">0x4E71</text>
+     <text class="brand-mk" x="${CHIP.bodyX + CHIP.bodyW/2}" y="${CHIP.bodyY + CHIP.bodyH - 18}">© 1979 · 16/32‑BIT · DIP‑64</text>`);
   bus.insertAdjacentHTML('beforeend',
-    `<path class="bus" d="M 60 140 L ${CHIP.bodyX-20} 140 L ${CHIP.bodyX-20} ${CHIP.bodyY+40} L ${CHIP.bodyX-8} ${CHIP.bodyY+40}"/>`);
-  bus.insertAdjacentHTML('beforeend',
-    `<path class="bus-glow addr" id="busAddr"
-       d="M 60 140 L ${CHIP.bodyX-20} 140 L ${CHIP.bodyX-20} ${CHIP.bodyY+40} L ${CHIP.bodyX-8} ${CHIP.bodyY+40}"/>`);
-  bus.insertAdjacentHTML('beforeend',
-    `<path class="bus" d="M 940 480 L ${CHIP.bodyX + CHIP.bodyW + 20} 480 L ${CHIP.bodyX + CHIP.bodyW + 20} ${CHIP.bodyY + CHIP.bodyH - 40} L ${CHIP.bodyX + CHIP.bodyW + 8} ${CHIP.bodyY + CHIP.bodyH - 40}"/>`);
-  bus.insertAdjacentHTML('beforeend',
-    `<path class="bus-glow" id="busData"
-       d="M 940 480 L ${CHIP.bodyX + CHIP.bodyW + 20} 480 L ${CHIP.bodyX + CHIP.bodyW + 20} ${CHIP.bodyY + CHIP.bodyH - 40} L ${CHIP.bodyX + CHIP.bodyW + 8} ${CHIP.bodyY + CHIP.bodyH - 40}"/>`);
-  bus.insertAdjacentHTML('beforeend',
-    `<text class="bus-lbl" x="70" y="130">ADDRESS · A0–A23</text>`);
-  bus.insertAdjacentHTML('beforeend',
-    `<text class="bus-lbl" x="800" y="470">DATA · D0–D15</text>`);
+    `<path class="bus" d="M 60 140 L ${CHIP.bodyX-20} 140 L ${CHIP.bodyX-20} ${CHIP.bodyY+40} L ${CHIP.bodyX-8} ${CHIP.bodyY+40}"/>
+     <path class="bus-glow addr" id="busAddr"
+       d="M 60 140 L ${CHIP.bodyX-20} 140 L ${CHIP.bodyX-20} ${CHIP.bodyY+40} L ${CHIP.bodyX-8} ${CHIP.bodyY+40}"/>
+     <path class="bus" d="M 940 480 L ${CHIP.bodyX + CHIP.bodyW + 20} 480 L ${CHIP.bodyX + CHIP.bodyW + 20} ${CHIP.bodyY + CHIP.bodyH - 40} L ${CHIP.bodyX + CHIP.bodyW + 8} ${CHIP.bodyY + CHIP.bodyH - 40}"/>
+     <path class="bus-glow" id="busData"
+       d="M 940 480 L ${CHIP.bodyX + CHIP.bodyW + 20} 480 L ${CHIP.bodyX + CHIP.bodyW + 20} ${CHIP.bodyY + CHIP.bodyH - 40} L ${CHIP.bodyX + CHIP.bodyW + 8} ${CHIP.bodyY + CHIP.bodyH - 40}"/>
+     <text class="bus-lbl" x="70" y="130">ADDRESS · A1–A23</text>
+     <text class="bus-lbl" x="800" y="470">DATA · D0–D15</text>`);
 }
-buildChip();
 
 function pulse(id){
   const el = document.getElementById(id);
+  if (!el) return;
   el.classList.remove('active'); void el.getBoundingClientRect(); el.classList.add('active');
 }
-
 function pulsePins(side, count=4){
   const pins = $$(`#pinsLayer .pin[data-side="${side}"]`);
   const idxs = new Set();
   while (idxs.size < Math.min(count, pins.length)) idxs.add((Math.random()*pins.length)|0);
+  const cls = side === 'L' ? 'addr' : 'active';
   idxs.forEach(i => {
     const p = pins[i];
-    p.style.fill = side==='L' ? 'var(--amber)' : 'var(--phos)';
-    p.style.stroke = side==='L' ? 'var(--amber)' : 'var(--phos)';
-    p.style.filter = `drop-shadow(0 0 4px ${side==='L' ? 'var(--amber)' : 'var(--phos)'})`;
-    setTimeout(() => { p.style.fill = p.style.stroke = p.style.filter = ''; }, 500);
+    p.classList.add(cls);
+    setTimeout(() => p.classList.remove(cls), 460);
   });
 }
 
-/* ─── synthetic animation ─── */
-const OPS = [
-  { mn:'MOVE.L', hex:0x2039, reg:'D0', phase:'FETCH → D0' },
-  { mn:'ADD.L',  hex:0xD080, reg:'D1', phase:'ALU · D0+D1' },
-  { mn:'MOVEA.L',hex:0x207C, reg:'A0', phase:'LOAD · A0' },
-  { mn:'LEA',    hex:0x41F9, reg:'A1', phase:'EA · A1' },
-  { mn:'CMP.L',  hex:0xB0B9, reg:'D0', phase:'COMPARE' },
-  { mn:'BEQ',    hex:0x6700, reg:'PC', phase:'BRANCH?' },
-  { mn:'JSR',    hex:0x4EB9, reg:'PC', phase:'CALL' },
-  { mn:'RTS',    hex:0x4E75, reg:'PC', phase:'RETURN' },
-  { mn:'TRAP',   hex:0x4E40, reg:'SR', phase:'TRAP #0' },
-  { mn:'NOP',    hex:0x4E71, reg:null, phase:'NOP' },
-];
-let i = 0;
-function tick(){
-  const op = OPS[i++ % OPS.length];
-  $('#chipMn').textContent = op.mn;
-  $('#chipOp').textContent = '0x'+op.hex.toString(16).toUpperCase().padStart(4,'0');
-  $('#opLabel').textContent = op.mn;
-  $('#phaseLabel').textContent = '— ' + op.phase + ' —';
-  $('#roInst').textContent = op.mn;
-  $('#roAddr').textContent = hex(state.pc, 8);
-  $('#roData').textContent = op.hex.toString(16).toUpperCase().padStart(4,'0');
-
-  pulse('busAddr'); pulsePins('L', 5);
-  setTimeout(() => { pulse('busData'); pulsePins('R', 5); }, 320);
-
-  state.cycles += 2 + ((Math.random()*8)|0);
-  $('#cycLabel').textContent = state.cycles;
-  state.pc = (state.pc + 2) >>> 0;
-  $('#pcLabel').textContent = hex(state.pc, 8);
-  $('#rPC').textContent = hex(state.pc, 8);
-
-  if (op.reg && op.reg in state.d){
-    setReg(op.reg, (state.d[op.reg] + ((Math.random()*0x1000)|0)) >>> 0);
-  } else if (op.reg && op.reg in state.a){
-    setReg(op.reg, (state.a[op.reg] + ((Math.random()*0x40)|0)) >>> 0);
+function buildRegs(){
+  const el = $('#regs');
+  el.innerHTML = '';
+  for (let i=0; i<8; i++){
+    el.insertAdjacentHTML('beforeend',
+      `<div class="reg" data-r="D${i}">
+         <div class="lbl d">D${i}</div>
+         <div class="val d" id="vD${i}">00000000</div>
+       </div>
+       <div class="reg" data-r="A${i}">
+         <div class="lbl a">A${i}${i===7?' · SP':''}</div>
+         <div class="val${i===7?' sp':''}" id="vA${i}">00000000</div>
+       </div>`);
   }
-
-  // shuffle condition codes a bit
-  ['X','N','Z','V','C'].forEach(f => {
-    if (Math.random() < 0.3) setFlag(f, Math.random() < 0.5);
-  });
-
-  refreshMem();
 }
 
-/* ─── memory view ─── */
-const memRows = $('#memRows');
-function refreshMem(){
-  const base = state.pc & ~0x0F;
-  $('#memBase').textContent = '@ ' + hex(base, 8);
-  let out = '';
-  for (let r=0; r<6; r++){
-    const rowAddr = (base + r*8) >>> 0;
-    let cells = `<div class="adr">${hex(rowAddr,8)}</div>`;
-    for (let c=0; c<8; c++){
-      const a = (rowAddr + c) >>> 0;
-      const byte = ((a * 2654435761) >>> 0) & 0xFF;
-      const isPC = (a === state.pc);
-      cells += `<div class="b ${isPC?'pc':''}">${byte.toString(16).toUpperCase().padStart(2,'0')}</div>`;
+let prev = null;
+function renderRegs(){
+  for (let i=0; i<8; i++){
+    $('#vD'+i).textContent = hex(cpu.d[i], 8);
+    $('#vA'+i).textContent = hex(cpu.a[i], 8);
+  }
+  $('#rPC').textContent = hex(cpu.pc, 8);
+  $('#rSR').textContent = hex(cpu.sr, 4);
+  $('#pcLabel').textContent = hex(cpu.pc, 8);
+  $('#cycLabel').textContent = cpu.cycles;
+  if (prev){
+    for (let i=0; i<8; i++){
+      if (prev.d[i] !== cpu.d[i]){ const w = $(`.reg[data-r="D${i}"]`); if (w){ w.classList.remove('flash'); void w.offsetWidth; w.classList.add('flash'); } }
+      if (prev.a[i] !== cpu.a[i]){ const w = $(`.reg[data-r="A${i}"]`); if (w){ w.classList.remove('flash'); void w.offsetWidth; w.classList.add('flash'); } }
     }
-    out += `<div class="row">${cells}</div>`;
   }
-  memRows.innerHTML = out;
+  prev = { d: Array.from(cpu.d), a: Array.from(cpu.a) };
 }
-refreshMem();
 
-setInterval(tick, 900);
+function renderFlags(){
+  for (const f of ['T','S','X','N','Z','V','C']){
+    $(`.flag[data-f="${f}"]`).classList.toggle('on', !!fget(f));
+  }
+}
+
+function renderMem(){
+  const base = cpu.pc & ~0x0F;
+  $('#memBase').textContent = '@ ' + hex(base, 8);
+  const rows = $('#memRows');
+  let out = '';
+  for (let r=0; r<8; r++){
+    const rowAddr = (base + r*8) & 0xFFFF;
+    let cells = `<div class="adr">${hex(rowAddr,8)}</div>`;
+    let ascii = '';
+    for (let c=0; c<8; c++){
+      const a = (rowAddr + c) & 0xFFFF;
+      const byte = cpu.mem[a];
+      const isPC = (a === cpu.pc);
+      const isSP = (a === cpu.a[7] || a === ((cpu.a[7]+1)&0xFFFF));
+      const cls = isPC ? 'b pc' : (isSP ? 'b sp' : 'b');
+      cells += `<div class="${cls}">${byte.toString(16).toUpperCase().padStart(2,'0')}</div>`;
+      ascii += (byte >= 0x20 && byte < 0x7F) ? String.fromCharCode(byte) : '.';
+    }
+    out += `<div class="row">${cells}<div class="ascii">${ascii}</div></div>`;
+  }
+  rows.innerHTML = out;
+}
+
+const SRC_STATE = { text: SAMPLES.sum, lineForAddr: {} };
+function renderSource(){
+  const lines = SRC_STATE.text.split('\n');
+  const codeEl = $('#code'), gutter = $('#gutter');
+  const activeLine = SRC_STATE.lineForAddr?.[cpu.pc] || 0;
+  let gutterHtml = '', codeHtml = '';
+  for (let i=0; i<lines.length; i++){
+    const n = i+1;
+    const isActive = n === activeLine;
+    gutterHtml += `<div class="${isActive?'active':''}">${n}</div>`;
+    codeHtml += `<span class="ln ${isActive?'active':''}">${highlight(lines[i])||' '}</span>`;
+  }
+  gutter.innerHTML = gutterHtml;
+  if (document.activeElement !== codeEl){
+    codeEl.innerHTML = codeHtml;
+  }
+}
+function highlight(line){
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if (/^\s*[\*;]/.test(line)) return `<span class="tok-com">${esc(line)}</span>`;
+  let s = esc(line);
+  s = s.replace(/;.*/g, m => `<span class="tok-com">${m}</span>`);
+  s = s.replace(/"[^"]*"/g, m => `<span class="tok-str">${m}</span>`);
+  s = s.replace(/'(\\.|.)'/g, m => `<span class="tok-str">${m}</span>`);
+  s = s.replace(/\b(ORG|EQU|END|DC\.[BWL]|DS\.[BWL]|EVEN|ALIGN)\b/gi,
+    m => `<span class="tok-dir">${m}</span>`);
+  s = s.replace(/\b(MOVE|MOVEA|MOVEQ|LEA|ADD|ADDI|ADDA|ADDQ|SUB|SUBI|SUBA|SUBQ|CMP|CMPI|CMPA|AND|ANDI|OR|ORI|EOR|EORI|CLR|NEG|NOT|TST|JSR|JMP|RTS|TRAP|NOP|BRA|BSR|B[A-Z]{1,3}|ASL|ASR|LSL|LSR|ROL|ROR|ROXL|ROXR)(\.[BWL])?\b/g,
+    (m,a,b) => `<span class="tok-mn">${m}</span>`);
+  s = s.replace(/\b(D[0-7]|A[0-7]|SP|PC|SR|CCR)\b/g,
+    m => `<span class="tok-reg">${m}</span>`);
+  s = s.replace(/#?\$[0-9A-Fa-f]+|#?%[01]+|#?-?\d+/g,
+    m => `<span class="tok-num">${m}</span>`);
+  s = s.replace(/^([A-Za-z_][A-Za-z0-9_]*):?/,
+    m => `<span class="tok-lbl">${m}</span>`);
+  return s;
+}
+
+function setStatus(text, kind=''){
+  $('#statusText').textContent = text;
+  $('#statusDot').className = 'status-dot ' + (kind || '');
+}
+function setFootErr(e){ $('#footErr').textContent = e || ''; }
+function setFootSys(m){ $('#footSys').textContent = m; }
+
+function renderAll(){ renderRegs(); renderFlags(); renderMem(); renderSource(); }
+
+function doAssemble(){
+  try {
+    setFootErr('');
+    const r = assemble(SRC_STATE.text);
+    cpu.mem.fill(0);
+    for (let i=0; i<0x10000; i++) cpu.mem[i] = r.image[i];
+    SRC_STATE.lineForAddr = r.lineForAddr;
+    cpu.d.fill(0); cpu.a.fill(0);
+    cpu.a[7] = 0xFFFC; // SP
+    cpu.pc = r.origin;
+    cpu.sr = 0x2000; // S=1
+    cpu.halted = false;
+    cpu.cycles = 0;
+    output = ''; $('#footOut').textContent = '—';
+    prev = null;
+    setStatus('READY', 'idle');
+    setFootSys('assembled');
+    $('#asmStatus').textContent = 'OK';
+    renderAll();
+  } catch (e){
+    setFootErr(e.message);
+    setFootSys('asm error');
+    $('#asmStatus').textContent = 'ERR';
+    console.error(e);
+  }
+}
+
+function doStep(){
+  if (cpu.halted){ setFootSys('halted'); return; }
+  try {
+    setStatus('STEP','idle');
+    step();
+    if (cpu.halted) setStatus('HALT','halt');
+  } catch (e){
+    setFootErr(e.message);
+    setStatus('FAULT','halt');
+    cpu.halted = true;
+  }
+}
+
+let running = false, runTimer = null;
+function doRun(){
+  if (running){ stopRun(); return; }
+  if (cpu.halted) return;
+  running = true;
+  setStatus('RUN','');
+  $('#btnRun').textContent = 'Pause';
+  const hz = currentHz();
+  const period = Math.max(2, Math.floor(1000 / hz));
+  const per = Math.max(1, Math.floor(hz/30));
+  runTimer = setInterval(() => {
+    try {
+      for (let i=0; i<per; i++){
+        if (cpu.halted){ stopRun(); break; }
+        step();
+      }
+    } catch (e){
+      setFootErr(e.message);
+      stopRun();
+      setStatus('FAULT','halt');
+      cpu.halted = true;
+    }
+  }, period);
+}
+function stopRun(){
+  running = false;
+  if (runTimer){ clearInterval(runTimer); runTimer = null; }
+  $('#btnRun').textContent = 'Run';
+  setStatus(cpu.halted ? 'HALT' : 'IDLE', cpu.halted ? 'halt' : 'idle');
+}
+function doReset(){ stopRun(); doAssemble(); }
+
+function currentHz(){
+  const v = Number($('#speed').value);
+  const hz = Math.round(Math.pow(2, v/10));
+  $('#speedV').textContent = hz + ' Hz';
+  return hz;
+}
+
+function loadSample(key){
+  SRC_STATE.text = SAMPLES[key] || SAMPLES.sum;
+  $('#code').textContent = SRC_STATE.text;
+  renderSource();
+}
+
+$$('.sample-bar button').forEach(b => b.addEventListener('click', () => loadSample(b.dataset.sample)));
+$('#btnAsm').addEventListener('click', doAssemble);
+$('#btnStep').addEventListener('click', doStep);
+$('#btnRun').addEventListener('click', doRun);
+$('#btnReset').addEventListener('click', doReset);
+$('#speed').addEventListener('input', () => { currentHz(); });
+$('#code').addEventListener('input', () => { SRC_STATE.text = $('#code').innerText; });
+
+buildChip();
+buildRegs();
+loadSample('sum');
+doAssemble();
+currentHz();
 </script>
 </body>
 </html>
